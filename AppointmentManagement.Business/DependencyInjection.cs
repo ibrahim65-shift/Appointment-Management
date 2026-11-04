@@ -1,0 +1,43 @@
+﻿
+using AppointmentManagement.Business.Common.Jwt;
+using AppointmentManagement.Business.Interfaces.Auth;
+using AppointmentManagement.Business.Interfaces.Services;
+using AppointmentManagement.Business.Services;
+using AppointmentManagement.Business.Services.Auth;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
+using AppointmentManagement.Business.Services.People;
+using AppointmentManagement.Business.Services.Users;
+namespace AppointmentManagement.Business
+{
+    public static class DependencyInjection
+    {
+        public static IServiceCollection AddBusiness(this IServiceCollection services, IConfiguration  configuration)
+        {
+            services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
+
+            // ==================
+            // Services
+            // ==================
+
+            services.AddScoped<IPasswordHasher, PasswordHasherService>();
+            services.AddScoped<IJwtTokenService,JwtTokenService>();
+            services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<IPersonService, PersonService>();
+            services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<ISmsService, SmsService>();
+            services.AddScoped<IUserService, UserService>();
+
+
+            // ==================
+            // Validators
+            // ==================
+
+            services.AddScoped<AuthValidator>();
+            services.AddScoped<PersonValidator>();
+            services.AddScoped<UserValidator>();
+
+            return services;
+        }
+    }
+}

@@ -1,0 +1,96 @@
+﻿using AppointmentManagement.Business.Interfaces.Repositories;
+using AppointmentManagement.Business.Interfaces.UnitOfWork;
+using AppointmentManagement.DataAccess.Data;
+using Microsoft.EntityFrameworkCore.Storage;
+
+namespace AppointmentManagement.DataAccess.UnitOfWork
+{
+    public class UnitOfWork : IUnitOfWork,IAsyncDisposable
+    {
+        private readonly AppointmentManagementDbContext _context;
+        private IDbContextTransaction? _transaction;
+
+        public IPersonRepository People { get; }
+        public IUserRepository Users { get; }
+        public IRefreshTokenRepository RefreshTokens { get; }
+
+        public IAccountChangeRequestRepository AccountChangeRequests { get; }
+
+        public UnitOfWork(
+            AppointmentManagementDbContext context,
+            IPersonRepository personRepository,
+            IUserRepository userRepository,
+            IRefreshTokenRepository refreshTokenRepository,
+            IAccountChangeRequestRepository accountChangeRequestRepository
+            )
+        {
+            _context = context;
+            People = personRepository;
+            Users = userRepository;
+            RefreshTokens = refreshTokenRepository;
+            AccountChangeRequests = accountChangeRequestRepository;
+        }
+
+        public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)
+        {
+            if (_transaction != null)
+            {
+                throw new InvalidOperationException("A transaction is already active");
+            }
+
+            _transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+        }
+        public async Task CommitTransactionAsync(CancellationToken cancellationToken = default)
+        {
+            if (_transaction == null)
+            {
+                throw new InvalidOperationException("no active transaction exists");
+            }
+
+            try
+            {
+                await _transaction.CommitAsync(cancellationToken);
+            }
+            finally
+            {
+                await _transaction.DisposeAsync();
+                _transaction = null;
+            }
+        }
+        public async Task RollbackTransactionAsync(CancellationToken cancellationToken = default)
+        {
+            if (_transaction == null)
+            {
+                throw new InvalidOperationException("no active transaction exists");
+            }
+            try
+            {
+                await _transaction.RollbackAsync(cancellationToken);
+            }
+            finally
+            {
+                await _transaction.DisposeAsync();
+                _transaction = null;
+            }
+        }
+        public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            return await _context.SaveChangesAsync(cancellationToken);
+        }
+        public async ValueTask DisposeAsync()
+        {
+            if (_transaction is null)
+                return;
+
+            try
+            {
+                await _transaction.RollbackAsync(CancellationToken.None);
+            }
+            finally
+            {
+                await _transaction.DisposeAsync();
+                _transaction = null;
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AppointmentManagement.API/AppointmentManagement.API.csproj" />
+  <Project Path="AppointmentManagement.Business/AppointmentManagement.Business.csproj" />
+  <Project Path="AppointmentManagement.DataAccess/AppointmentManagement.DataAccess.csproj" />
+  <Project Path="AppointmentManagement.Domain/AppointmentManagement.Domain.csproj" Id="9ba4224b-c446-4c9b-8082-f3aa258396ac" />
+</Solution>
