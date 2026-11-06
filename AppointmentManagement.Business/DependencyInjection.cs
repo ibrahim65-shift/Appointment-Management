@@ -27,6 +27,7 @@ namespace AppointmentManagement.Business
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<ISmsService, SmsService>();
             services.AddScoped<IUserService, UserService>();
+            services.AddSingleton<ILookupService, LookupService>();
 
 
             // ==================

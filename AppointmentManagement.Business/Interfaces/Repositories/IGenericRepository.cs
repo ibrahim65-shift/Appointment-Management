@@ -32,7 +32,7 @@ namespace AppointmentManagement.Business.Interfaces.Repositories
 
         Task<TResult?> GetProjectedAsync<TResult>(Expression<Func<T, bool>> predicate,
             Expression<Func<T, TResult>> selector,CancellationToken cancellationToken = default);
-        Task<IReadOnlyList<TResult>> GetProjectedListAsync<TResult>(Expression<Func<T, bool>> predicate,
+        Task<IReadOnlyList<TResult>> GetProjectedListAsync<TResult>(Expression<Func<T, bool>>? predicate,
             Expression<Func<T, TResult>> selector,CancellationToken cancellationToken = default);
     }
 }

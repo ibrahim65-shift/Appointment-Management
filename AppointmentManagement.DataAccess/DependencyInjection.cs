@@ -17,6 +17,10 @@ namespace AppointmentManagement.DataAccess
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
             services.AddScoped<IPersonRepository, PersonRepository>();
             services.AddScoped<IAccountChangeRequestRepository, AccountChangeRequestRepository>();
+            services.AddScoped<IPaymentMethodRepository, PaymentMethodRepository>();
+            services.AddScoped<IPaymentStatusRepository, PaymentStatusRepository>();
+            services.AddScoped<IRoleRepository, RoleRepository>();
+            services.AddScoped<IAppointmentStatusRepository, AppointmentStatusRepository>();
 
             return services;
         }

@@ -51,6 +51,7 @@ try
    
     builder.Services.AddBusiness(builder.Configuration);
     builder.Services.AddHttpClient();
+    builder.Services.AddMemoryCache();
     builder.Services.AddScoped<TestService>();
    
    // ==================

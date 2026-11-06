@@ -28,14 +28,15 @@ namespace AppointmentManagement.DataAccess.Repositories.Generic
                 .FirstOrDefaultAsync(cancellationToken);
         }
 
-        public async Task<IReadOnlyList<TResult>> GetProjectedListAsync<TResult>(Expression<Func<T, bool>> predicate,
+        public async Task<IReadOnlyList<TResult>> GetProjectedListAsync<TResult>(Expression<Func<T, bool>>? predicate,
             Expression<Func<T, TResult>> selector, CancellationToken cancellationToken = default)
         {
-            return await _dbSet
-                .AsNoTracking()
-                .Where(predicate)
-                .Select(selector)
-                .ToListAsync(cancellationToken);
+            IQueryable<T> query = _dbSet.AsNoTracking();
+
+            query = predicate != null ? query.Where(predicate) : query;
+
+            return await query.Select(selector).ToListAsync(cancellationToken);
+
         }
         public async Task<IReadOnlyList<T>> FindAsync(Expression<Func<T, bool>> predicate, bool trackChanges = false, CancellationToken cancellationToken = default)
         {

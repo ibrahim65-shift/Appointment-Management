@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 
 namespace AppointmentManagement.DataAccess.UnitOfWork
 {
-    public class UnitOfWork : IUnitOfWork,IAsyncDisposable
+    public class UnitOfWork : IUnitOfWork,IDisposable,IAsyncDisposable
     {
         private readonly AppointmentManagementDbContext _context;
         private IDbContextTransaction? _transaction;
@@ -13,15 +13,22 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
         public IPersonRepository People { get; }
         public IUserRepository Users { get; }
         public IRefreshTokenRepository RefreshTokens { get; }
-
         public IAccountChangeRequestRepository AccountChangeRequests { get; }
+        public IPaymentStatusRepository PaymentStatuses{ get; }                                    
+        public IPaymentMethodRepository PaymentMethods { get; }
+        public IRoleRepository Roles { get; }
+        public IAppointmentStatusRepository AppointmentStatuses { get; }
 
         public UnitOfWork(
             AppointmentManagementDbContext context,
             IPersonRepository personRepository,
             IUserRepository userRepository,
             IRefreshTokenRepository refreshTokenRepository,
-            IAccountChangeRequestRepository accountChangeRequestRepository
+            IAccountChangeRequestRepository accountChangeRequestRepository,
+            IPaymentMethodRepository paymentMethodRepository,
+            IPaymentStatusRepository paymentStatusRepository,
+            IRoleRepository roleRepository,
+            IAppointmentStatusRepository appointmentStatusRepository
             )
         {
             _context = context;
@@ -29,6 +36,10 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
             Users = userRepository;
             RefreshTokens = refreshTokenRepository;
             AccountChangeRequests = accountChangeRequestRepository;
+            PaymentMethods = paymentMethodRepository;
+            PaymentStatuses = paymentStatusRepository;
+            Roles = roleRepository;
+            AppointmentStatuses = appointmentStatusRepository;
         }
 
         public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)
@@ -91,6 +102,11 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
                 await _transaction.DisposeAsync();
                 _transaction = null;
             }
+        }
+
+        public void Dispose()
+        {
+            _context.Dispose();
         }
     }
 }
