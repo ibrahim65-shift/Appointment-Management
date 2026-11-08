@@ -123,6 +123,9 @@
   <data name="InvalidParameters" xml:space="preserve">
     <value>معطيات غير صالحة</value>
   </data>
+  <data name="InvalidUserId" xml:space="preserve">
+    <value>معرف المستخدم غير صالح</value>
+  </data>
   <data name="InvalidVerificationCode" xml:space="preserve">
     <value>الرمز غير صالح</value>
   </data>
@@ -144,7 +147,13 @@
   <data name="UserNotAuthenticated" xml:space="preserve">
     <value>لم يتم مصادقة المستخدم</value>
   </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>المستخدم غير موجود</value>
+  </data>
   <data name="ValidationFailed" xml:space="preserve">
     <value>فشل التحقق من صحة البيانات</value>
+  </data>
+  <data name="VerificationCodeRequired" xml:space="preserve">
+    <value>رمز التحقق مطلوب</value>
   </data>
 </root>

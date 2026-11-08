@@ -132,9 +132,6 @@
   <data name="IdentifierRequired" xml:space="preserve">
     <value>المعرف مطلوب</value>
   </data>
-  <data name="InvalidUserId" xml:space="preserve">
-    <value>معرف المستخدم غير صالح</value>
-  </data>
   <data name="PasswordInvalid" xml:space="preserve">
     <value>يجب أن تكون كلمة المرور 8 أحرف على الأقل وتحتوي على حرف كبير وحرف صغير ورقم ورمز خاص، دون مسافات.</value>
   </data>
@@ -161,11 +158,5 @@
   </data>
   <data name="UserNameRequired" xml:space="preserve">
     <value>اسم المستخدم مطلوب</value>
-  </data>
-  <data name="UserNotFound" xml:space="preserve">
-    <value>المستخدم غير موجود</value>
-  </data>
-  <data name="VerificationCodeRequired" xml:space="preserve">
-    <value>رمز التحقق مطلوب</value>
   </data>
 </root>

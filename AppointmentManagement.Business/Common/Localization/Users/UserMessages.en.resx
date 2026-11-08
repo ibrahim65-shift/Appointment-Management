@@ -132,9 +132,6 @@
   <data name="IdentifierRequired" xml:space="preserve">
     <value>Identifier Is Required</value>
   </data>
-  <data name="InvalidUserId" xml:space="preserve">
-    <value>Invalid User Id</value>
-  </data>
   <data name="PasswordInvalid" xml:space="preserve">
     <value>Password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number, and a special character, with no spaces.</value>
   </data>
@@ -161,11 +158,5 @@
   </data>
   <data name="UserNameRequired" xml:space="preserve">
     <value>User Name Is Required</value>
-  </data>
-  <data name="UserNotFound" xml:space="preserve">
-    <value>User Not Found</value>
-  </data>
-  <data name="VerificationCodeRequired" xml:space="preserve">
-    <value>Verification Code Is Required</value>
   </data>
 </root>

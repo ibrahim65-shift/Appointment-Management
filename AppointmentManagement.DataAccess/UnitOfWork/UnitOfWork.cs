@@ -19,6 +19,8 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
         public IRoleRepository Roles { get; }
         public IAppointmentStatusRepository AppointmentStatuses { get; }
 
+        public IUserProfileRepository UserProfiles { get; }
+
         public UnitOfWork(
             AppointmentManagementDbContext context,
             IPersonRepository personRepository,
@@ -28,7 +30,8 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
             IPaymentMethodRepository paymentMethodRepository,
             IPaymentStatusRepository paymentStatusRepository,
             IRoleRepository roleRepository,
-            IAppointmentStatusRepository appointmentStatusRepository
+            IAppointmentStatusRepository appointmentStatusRepository,
+            IUserProfileRepository userProfileRepository
             )
         {
             _context = context;
@@ -40,6 +43,7 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
             PaymentStatuses = paymentStatusRepository;
             Roles = roleRepository;
             AppointmentStatuses = appointmentStatusRepository;
+            UserProfiles = userProfileRepository;
         }
 
         public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)

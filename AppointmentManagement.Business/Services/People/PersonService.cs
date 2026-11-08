@@ -53,7 +53,7 @@ namespace AppointmentManagement.Business.Services.People
                 return ServiceResult<PersonDto>.Unauthorized("UserNotAuthenticated");
 
             // التحقق من الملكية بناءً على هيكل قاعدة البيانات (Users -> PersonID)
-            if (!HasAdminOrEmployeeRole())
+            if (!_currentUser.HasAdminOrEmployeeRole())
             {
                 bool isOwner = await _unitOfWork.Users.ExistsAsync(u => u.UserId == currentUserId && u.PersonId == id, cancellationToken);
                 if (!isOwner)
@@ -156,7 +156,7 @@ namespace AppointmentManagement.Business.Services.People
             if (!_currentUser.TryGetUserId(out int currentUserId))
                 return ServiceResult<PersonDto>.Unauthorized("UserNotAuthenticated");
 
-            if (!HasAdminOrEmployeeRole())
+            if (!_currentUser.HasAdminOrEmployeeRole())
                 return ServiceResult<PersonDto>.Forbidden("NotAllowed");
 
             var validation = _validator.ValidateCreatePerson(dto);
@@ -190,7 +190,7 @@ namespace AppointmentManagement.Business.Services.People
             var resultDto = new PersonDto
             {
                 PersonId = person.PersonId,
-                FullName = FormatFullName(person.FirstName, person.SecondName, person.ThirdName, person.LastName),
+                FullName = Util.FormatFullName(person.FirstName, person.SecondName, person.ThirdName, person.LastName),
                 Email = person.Email,
                 MobilePhone = person.MobilePhone
             };
@@ -202,7 +202,7 @@ namespace AppointmentManagement.Business.Services.People
             if (!_currentUser.TryGetUserId(out int currentUserId))
                 return ServiceResult<bool>.Unauthorized("UserNotAuthenticated");
 
-            if (!HasAdminOrEmployeeRole())
+            if (!_currentUser.HasAdminOrEmployeeRole())
                 return ServiceResult<bool>.Forbidden("NotAllowed");
 
             if (id <= 0)
@@ -287,7 +287,7 @@ namespace AppointmentManagement.Business.Services.People
             if (!userId.HasValue)
                 return ServiceResult<bool>.NotFound("UserAccountNotFound");
 
-            var (otpHash, rawOtp) = GenerateOtpHashBytes();
+            var (otpHash, rawOtp) = Util.GenerateOtpHashBytes();
 
             var changeRequest = new AccountChangeRequest
             {
@@ -336,7 +336,7 @@ namespace AppointmentManagement.Business.Services.People
             if (request.AttemptCount >= MaxOtpAttempts)
                 return ServiceResult<bool>.ValidationError("TooManyFailedAttempts");
 
-            if (!VerifyOtpHash(verificationCode, request.VerificationCodeHash))
+            if (!Util.VerifyOtpHash(verificationCode, request.VerificationCodeHash))
             {
                 request.AttemptCount++;
                 _unitOfWork.AccountChangeRequests.Update(request);
@@ -389,7 +389,7 @@ namespace AppointmentManagement.Business.Services.People
             if (!userId.HasValue)
                 return ServiceResult<bool>.NotFound("UserAccountNotFound");
 
-            var (otpHash, rawOtp) = GenerateOtpHashBytes();
+            var (otpHash, rawOtp) = Util.GenerateOtpHashBytes();
 
             var changeRequest = new AccountChangeRequest
             {
@@ -438,7 +438,7 @@ namespace AppointmentManagement.Business.Services.People
             if (request.AttemptCount >= MaxOtpAttempts)
                 return ServiceResult<bool>.ValidationError("TooManyFailedAttempts");
 
-            if (!VerifyOtpHash(verificationCode, request.VerificationCodeHash))
+            if (!Util.VerifyOtpHash(verificationCode, request.VerificationCodeHash))
             {
                 request.AttemptCount++;
                 _unitOfWork.AccountChangeRequests.Update(request);
@@ -462,10 +462,9 @@ namespace AppointmentManagement.Business.Services.People
         }
 
         // ================================
-        // Helpers & Projections
+        // Helpers
         // ================================
 
-        private bool HasAdminOrEmployeeRole() => _currentUser.IsInRole(enRole.Admin) || _currentUser.IsInRole(enRole.Employee);
         private async Task<(bool IsAuthorized, ServiceResult<bool>? ErrorResult)> TryAuthorizeOwnerOrAdminAsync(int personId, CancellationToken cancellationToken)
         {
             if (personId <= 0)
@@ -479,7 +478,7 @@ namespace AppointmentManagement.Business.Services.People
             }
 
             // إذا كان المشرف يحمل صلاحية Admin أو Employee فيسمح له مباشرة
-            if (HasAdminOrEmployeeRole())
+            if (_currentUser.HasAdminOrEmployeeRole())
             {
                 return (true, null);
             }
@@ -493,33 +492,6 @@ namespace AppointmentManagement.Business.Services.People
 
             return (true, null);
         }
-
-        private (string Hash, string RawCode) GenerateOtpHashBytes()
-        {
-            string otp = RandomNumberGenerator.GetInt32(100000, 999999).ToString();
-            string hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(otp)));
-            return (hash, otp);
-        }
-
-        private bool VerifyOtpHash(string inputCode, string storedHash)
-        {
-            try
-            {
-                string inputHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(inputCode)));
-
-                byte[] hash1 = Convert.FromHexString(inputHash);
-                byte[] hash2 = Convert.FromHexString(storedHash);
-
-                return CryptographicOperations.FixedTimeEquals(hash1, hash2);
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        private string FormatFullName(string first, string second, string? third, string last) =>
-            $"{first} {second} {(string.IsNullOrEmpty(third) ? "" : third + " ")}{last}";
 
         private static readonly Expression<Func<Person, PersonDto>> PersonProjection = p => new PersonDto
         {
