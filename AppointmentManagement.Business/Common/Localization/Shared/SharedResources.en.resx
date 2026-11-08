@@ -117,6 +117,30 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="EmailAlreadyExists" xml:space="preserve">
+    <value>Email Already Exists</value>
+  </data>
+  <data name="EmailNotValid" xml:space="preserve">
+    <value>Email Not Valid</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Email Is Required</value>
+  </data>
+  <data name="FirstNameMaxLength" xml:space="preserve">
+    <value>First Name exceeds the maximum allowed length</value>
+  </data>
+  <data name="SecondNameMaxLength" xml:space="preserve">
+    <value>Second Name exceeds the maximum allowed length</value>
+  </data>
+  <data name="ThirdNameMaxLength" xml:space="preserve">
+    <value>Third Name exceeds the maximum allowed length</value>
+  </data>
+  <data name="LastNameMaxLength" xml:space="preserve">
+    <value>Last Name exceeds the maximum allowed length</value>
+  </data>
+  <data name="FirstNameRequired" xml:space="preserve">
+    <value>First Name Is Required</value>
+  </data>
   <data name="InvalidOrExpiredToken" xml:space="preserve">
     <value>Invalid Or Expired Token</value>
   </data>
@@ -129,11 +153,26 @@
   <data name="InvalidVerificationCode" xml:space="preserve">
     <value>Invalid Verification Code</value>
   </data>
+  <data name="LastNameRequired" xml:space="preserve">
+    <value>Last Name Is Required</value>
+  </data>
+  <data name="MobilePhoneAlreadyExists" xml:space="preserve">
+    <value>Mobile Phone Already Exists</value>
+  </data>
+  <data name="MobilePhoneNotValid" xml:space="preserve">
+    <value>Mobile Phone Not Valid</value>
+  </data>
+  <data name="MobilePhoneRequired" xml:space="preserve">
+    <value>Mobile Phone Is Required</value>
+  </data>
   <data name="NotAllowed" xml:space="preserve">
     <value>You do not have permission to perform this action</value>
   </data>
   <data name="PersonNotFound" xml:space="preserve">
     <value>Person Not Found</value>
+  </data>
+  <data name="SecondNameRequired" xml:space="preserve">
+    <value>Second Name Is Required</value>
   </data>
   <data name="TooManyFailedAttempts" xml:space="preserve">
     <value>Too Many Failed Attempts. Please try again later</value>
@@ -155,5 +194,41 @@
   </data>
   <data name="VerificationCodeRequired" xml:space="preserve">
     <value>Verification Code Is Required</value>
+  </data>
+  <data name="EmailMaxLength" xml:space="preserve">
+    <value>Email exceeds the maximum allowed length</value>
+  </data>
+  <data name="MobilePhoneMaxLength" xml:space="preserve">
+    <value>Mobile Phone exceeds the maximum allowed length</value>
+  </data>
+  <data name="PasswordInvalid" xml:space="preserve">
+    <value>Password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number, and a special character, with no spaces.</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Password must be greater than 8 characters</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Password Is Required</value>
+  </data>
+  <data name="RoleInvalid" xml:space="preserve">
+    <value>Role Invalid</value>
+  </data>
+  <data name="UserNameAlreadyExists" xml:space="preserve">
+    <value>User Name Already Exists</value>
+  </data>
+  <data name="UserNameLength" xml:space="preserve">
+    <value>User name must be greater than 3 characters</value>
+  </data>
+  <data name="UserNameRequired" xml:space="preserve">
+    <value>User Name Is Required</value>
+  </data>
+  <data name="PersonAlreadyUser" xml:space="preserve">
+    <value>Person Already User</value>
+  </data>
+  <data name="PreferredLanguageMaxLength" xml:space="preserve">
+    <value>Preferred language is too long</value>
+  </data>
+  <data name="TimeZoneMaxLength" xml:space="preserve">
+    <value>Time zone is too long</value>
   </data>
 </root>

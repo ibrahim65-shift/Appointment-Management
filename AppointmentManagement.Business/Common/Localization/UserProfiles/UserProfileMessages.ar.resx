@@ -126,14 +126,8 @@
   <data name="GenderInvalid" xml:space="preserve">
     <value>الجنس غير صالح</value>
   </data>
-  <data name="PreferredLanguageMaxLength" xml:space="preserve">
-    <value>اللغة المفضلة طويل جدا</value>
-  </data>
   <data name="ProfileImageUrlMaxLength" xml:space="preserve">
     <value>رابط الصورة طويل جدا</value>
-  </data>
-  <data name="TimeZoneMaxLength" xml:space="preserve">
-    <value>النطاق الزمني طويل جدا</value>
   </data>
   <data name="UserProfileNotFound" xml:space="preserve">
     <value>الملف الشخصي غير موجود</value>

@@ -4,7 +4,7 @@ using AppointmentManagement.Domain.Common;
 namespace AppointmentManagement.Domain.Entities
 {
 
-    public class Person : AuditableEntity
+    public class Person
     {
         public int PersonId { get; set; }
         public string FirstName { get; set; } = null!;
@@ -14,6 +14,11 @@ namespace AppointmentManagement.Domain.Entities
         public string Email { get; set; } = null!;
         public string MobilePhone { get; set; } = null!;
         public bool IsDeleted { get; set; }
+        public DateTime CreatedDate { get; set; }
+        public int? CreatedByUserId { get; set; }
+
+        public DateTime? EditedDate { get; set; }
+        public int? EditedByUserId { get; set; }
 
         // Navigation Properties
         public User CreatedByUser { get; set; } = null!;

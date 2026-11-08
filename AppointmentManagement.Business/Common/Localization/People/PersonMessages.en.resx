@@ -117,34 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="EmailAlreadyExists" xml:space="preserve">
-    <value>Email Already Exists</value>
-  </data>
-  <data name="EmailNotValid" xml:space="preserve">
-    <value>Email Not Valid</value>
-  </data>
-  <data name="EmailRequired" xml:space="preserve">
-    <value>Email Is Required</value>
-  </data>
-  <data name="FirstNameRequired" xml:space="preserve">
-    <value>First Name Is Required</value>
-  </data>
   <data name="InvalidPersonId" xml:space="preserve">
     <value>Invalid Person Id</value>
-  </data>
-  <data name="LastNameRequired" xml:space="preserve">
-    <value>Last Name Is Required</value>
-  </data>
-  <data name="MobilePhoneAlreadyExists" xml:space="preserve">
-    <value>Mobile Phone Already Exists</value>
-  </data>
-  <data name="MobilePhoneNotValid" xml:space="preserve">
-    <value>Mobile Phone Not Valid</value>
-  </data>
-  <data name="MobilePhoneRequired" xml:space="preserve">
-    <value>Mobile Phone Is Required</value>
-  </data>
-  <data name="SecondNameRequired" xml:space="preserve">
-    <value>Second Name Is Required</value>
   </data>
 </root>

@@ -9,6 +9,7 @@ using Microsoft.Extensions.Configuration;
 using AppointmentManagement.Business.Services.People;
 using AppointmentManagement.Business.Services.Users;
 using AppointmentManagement.Business.Services.UserProfiles;
+using AppointmentManagement.Business.Services.Registration;
 namespace AppointmentManagement.Business
 {
     public static class DependencyInjection
@@ -30,6 +31,7 @@ namespace AppointmentManagement.Business
             services.AddScoped<IUserService, UserService>();
             services.AddSingleton<ILookupService, LookupService>();
             services.AddScoped<IUserProfileService, UserProfileService>();
+            services.AddScoped<IUserRegistrationService, UserRegistrationService>();
 
 
             // ==================
@@ -40,6 +42,7 @@ namespace AppointmentManagement.Business
             services.AddScoped<PersonValidator>();
             services.AddScoped<UserValidator>();
             services.AddScoped<UserProfileValidator>();
+            services.AddScoped<UserRegistrationValidator>();
 
             return services;
         }

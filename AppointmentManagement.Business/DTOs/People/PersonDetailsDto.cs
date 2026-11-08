@@ -9,7 +9,7 @@ namespace AppointmentManagement.Business.DTOs.People
         public string MobilePhone { get; init; } = string.Empty;
         public bool IsDeleted { get; init; }
         public DateTime CreatedDate { get; init; }
-        public int CreatedByUserId { get; init; }
+        public int? CreatedByUserId { get; init; }
         public DateTime? EditedDate { get; init; }
         public int? EditedByUserId { get; init; }
     }

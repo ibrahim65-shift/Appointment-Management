@@ -132,31 +132,7 @@
   <data name="IdentifierRequired" xml:space="preserve">
     <value>Identifier Is Required</value>
   </data>
-  <data name="PasswordInvalid" xml:space="preserve">
-    <value>Password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number, and a special character, with no spaces.</value>
-  </data>
-  <data name="PasswordLength" xml:space="preserve">
-    <value>Password must be greater than 8 characters</value>
-  </data>
-  <data name="PasswordRequired" xml:space="preserve">
-    <value>Password Is Required</value>
-  </data>
-  <data name="PersonAlreadyUser" xml:space="preserve">
-    <value>Person Already User</value>
-  </data>
   <data name="RecoveryTypeInvalid" xml:space="preserve">
     <value>Recovery Type Invalid</value>
-  </data>
-  <data name="RoleInvalid" xml:space="preserve">
-    <value>Role Invalid</value>
-  </data>
-  <data name="UserNameAlreadyExists" xml:space="preserve">
-    <value>User Name Already Exists</value>
-  </data>
-  <data name="UserNameLength" xml:space="preserve">
-    <value>User name must be greater than 3 characters</value>
-  </data>
-  <data name="UserNameRequired" xml:space="preserve">
-    <value>User Name Is Required</value>
   </data>
 </root>

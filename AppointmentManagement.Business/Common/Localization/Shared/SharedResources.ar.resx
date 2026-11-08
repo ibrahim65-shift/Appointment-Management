@@ -117,6 +117,30 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="EmailAlreadyExists" xml:space="preserve">
+    <value>الإيميل موجود بالفعل</value>
+  </data>
+  <data name="EmailNotValid" xml:space="preserve">
+    <value>الإيميل غير صالح</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>الإيميل مطلوب</value>
+  </data>
+  <data name="FirstNameMaxLength" xml:space="preserve">
+    <value>الاسم الأول تجاوز الحد الأقصى المسموح به</value>
+  </data>
+  <data name="SecondNameMaxLength" xml:space="preserve">
+    <value>الاسم االثاني تجاوز الحد الأقصى المسموح به</value>
+  </data>
+  <data name="ThirdNameMaxLength" xml:space="preserve">
+    <value>الاسم الثالث تجاوز الحد الأقصى المسموح به</value>
+  </data>
+  <data name="LastNameMaxLength" xml:space="preserve">
+    <value>الاسم الأخير تجاوز الحد الأقصى المسموح به</value>
+  </data>
+  <data name="FirstNameRequired" xml:space="preserve">
+    <value>الاسم الأول مطلوب</value>
+  </data>
   <data name="InvalidOrExpiredToken" xml:space="preserve">
     <value>الرمز غير صالح أو منتهي الصلاحية</value>
   </data>
@@ -129,11 +153,26 @@
   <data name="InvalidVerificationCode" xml:space="preserve">
     <value>الرمز غير صالح</value>
   </data>
+  <data name="LastNameRequired" xml:space="preserve">
+    <value>الاسم الأخير مطلوب</value>
+  </data>
+  <data name="MobilePhoneAlreadyExists" xml:space="preserve">
+    <value>رقم الجوال موجود بالفعل</value>
+  </data>
+  <data name="MobilePhoneNotValid" xml:space="preserve">
+    <value>رقم الجوال غير صالح</value>
+  </data>
+  <data name="MobilePhoneRequired" xml:space="preserve">
+    <value>رقم الجوال مطلوب</value>
+  </data>
   <data name="NotAllowed" xml:space="preserve">
     <value>لاتملك صلاحية تنفيذ هذا الإجراء</value>
   </data>
   <data name="PersonNotFound" xml:space="preserve">
     <value>الشخص غير موجود</value>
+  </data>
+  <data name="SecondNameRequired" xml:space="preserve">
+    <value>الاسم الثاني مطلوب</value>
   </data>
   <data name="TooManyFailedAttempts" xml:space="preserve">
     <value>محاولات فاشلة كثيرة. الرجاء المحاولة لاحقا</value>
@@ -155,5 +194,41 @@
   </data>
   <data name="VerificationCodeRequired" xml:space="preserve">
     <value>رمز التحقق مطلوب</value>
+  </data>
+  <data name="EmailMaxLength" xml:space="preserve">
+    <value>البريد الإلكتروني تجاوز الحد الأقصى المسموح به</value>
+  </data>
+  <data name="MobilePhoneMaxLength" xml:space="preserve">
+    <value>رقم الجوال تجاوز الحد الأقصى المسموح به</value>
+  </data>
+  <data name="PasswordInvalid" xml:space="preserve">
+    <value>يجب أن تكون كلمة المرور 8 أحرف على الأقل وتحتوي على حرف كبير وحرف صغير ورقم ورمز خاص، دون مسافات.</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>كلمة المرور يجب أن تكون أكبر من 8 أحرف</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>كلمة المرور مطلوبة</value>
+  </data>
+  <data name="RoleInvalid" xml:space="preserve">
+    <value>الدور غير صالح</value>
+  </data>
+  <data name="UserNameAlreadyExists" xml:space="preserve">
+    <value>المستخدم موجود بالفعل</value>
+  </data>
+  <data name="UserNameLength" xml:space="preserve">
+    <value>اسم المستخدم يجب أن يكون أكبر من 3 أحرف</value>
+  </data>
+  <data name="UserNameRequired" xml:space="preserve">
+    <value>اسم المستخدم مطلوب</value>
+  </data>
+  <data name="PersonAlreadyUser" xml:space="preserve">
+    <value>الشخص مستخدم بالفعل</value>
+  </data>
+  <data name="PreferredLanguageMaxLength" xml:space="preserve">
+    <value>اللغة المفضلة طويل جدا</value>
+  </data>
+  <data name="TimeZoneMaxLength" xml:space="preserve">
+    <value>النطاق الزمني طويل جدا</value>
   </data>
 </root>

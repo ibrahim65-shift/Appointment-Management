@@ -126,14 +126,8 @@
   <data name="GenderInvalid" xml:space="preserve">
     <value>Invalid gender</value>
   </data>
-  <data name="PreferredLanguageMaxLength" xml:space="preserve">
-    <value>Preferred language is too long</value>
-  </data>
   <data name="ProfileImageUrlMaxLength" xml:space="preserve">
     <value>Profile image URL is too long</value>
-  </data>
-  <data name="TimeZoneMaxLength" xml:space="preserve">
-    <value>Time zone is too long</value>
   </data>
   <data name="UserProfileNotFound" xml:space="preserve">
     <value>User profile not found</value>

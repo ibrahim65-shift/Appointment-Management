@@ -3,7 +3,7 @@
 namespace AppointmentManagement.Domain.Entities
 {
 
-    public class User : AuditableEntity
+    public class User 
     {
         public int UserId { get; set; }
         public int PersonId { get; set; }
@@ -12,6 +12,11 @@ namespace AppointmentManagement.Domain.Entities
         public int RoleId { get; set; }
         public bool IsActive { get; set; }
         public bool IsDeleted { get; set; }
+        public DateTime CreatedDate { get; set; }
+        public int? CreatedByUserId { get; set; }
+
+        public DateTime? EditedDate { get; set; }
+        public int? EditedByUserId { get; set; }
 
 
         // Relationships

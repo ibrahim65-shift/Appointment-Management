@@ -117,34 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="EmailAlreadyExists" xml:space="preserve">
-    <value>الإيميل موجود بالفعل</value>
-  </data>
-  <data name="EmailNotValid" xml:space="preserve">
-    <value>الإيميل غير صالح</value>
-  </data>
-  <data name="EmailRequired" xml:space="preserve">
-    <value>الإيميل مطلوب</value>
-  </data>
-  <data name="FirstNameRequired" xml:space="preserve">
-    <value>الاسم الأول مطلوب</value>
-  </data>
   <data name="InvalidPersonId" xml:space="preserve">
     <value>معرف الشخص غير صالح</value>
-  </data>
-  <data name="LastNameRequired" xml:space="preserve">
-    <value>الاسم الأخير مطلوب</value>
-  </data>
-  <data name="MobilePhoneAlreadyExists" xml:space="preserve">
-    <value>رقم الجوال موجود بالفعل</value>
-  </data>
-  <data name="MobilePhoneNotValid" xml:space="preserve">
-    <value>رقم الجوال غير صالح</value>
-  </data>
-  <data name="MobilePhoneRequired" xml:space="preserve">
-    <value>رقم الجوال مطلوب</value>
-  </data>
-  <data name="SecondNameRequired" xml:space="preserve">
-    <value>الاسم الثاني مطلوب</value>
   </data>
 </root>
