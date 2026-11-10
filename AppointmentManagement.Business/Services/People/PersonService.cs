@@ -246,17 +246,55 @@ namespace AppointmentManagement.Business.Services.People
             if (person is null || person.IsDeleted)
                 return ServiceResult<bool>.NotFound("PersonNotFound");
 
-            person.IsDeleted = true;
-            person.EditedDate = DateTime.UtcNow;
-            person.EditedByUserId = currentUserId;
+            await _unitOfWork.BeginTransactionAsync(cancellationToken);
+            try
+            {
+                person.IsDeleted = true;
+                person.EditedDate = DateTime.UtcNow;
+                person.EditedByUserId = currentUserId;
+                _unitOfWork.People.Update(person);
 
-            _unitOfWork.People.Update(person);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+                var employee = await _unitOfWork.Employees.GetByAsync(e => e.PersonId == id,false, cancellationToken);
+                if (employee is not null && !employee.IsDeleted)
+                {
+                    employee.IsActive = false;
+                    employee.IsDeleted = true;
+                    employee.EditedDate = DateTime.UtcNow;
+                    employee.EditedByUserId = currentUserId;
+                    _unitOfWork.Employees.Update(employee);
+                }
 
-            _logger.LogInformation("Person successfully soft-deleted. PersonId: {PersonId}", id);
-            return ServiceResult<bool>.Ok(true);
+                var user = await _unitOfWork.Users.GetByAsync(u => u.PersonId == id,false, cancellationToken);
+                if (user is not null)
+                {
+                    user.IsActive = false;
+                    user.IsDeleted = true;
+                    user.EditedDate = DateTime.UtcNow;
+                    user.EditedByUserId = currentUserId;
+                    _unitOfWork.Users.Update(user);
+
+                    var userProfile = await _unitOfWork.UserProfiles.GetByAsync(p=>p.UserId == user.UserId,false, cancellationToken);
+                    if (userProfile is not null)
+                    {
+                        _unitOfWork.UserProfiles.Remove(userProfile); 
+                    }
+                }
+
+                await _unitOfWork.SaveChangesAsync(cancellationToken);
+                await _unitOfWork.CommitTransactionAsync(cancellationToken);
+
+                _logger.LogInformation("Person and associated Employee/User/Profile records successfully processed. PersonId: {PersonId} by User: {UserId}",
+                    id, currentUserId);
+
+                return ServiceResult<bool>.Ok(true);
+            }
+            catch (Exception ex)
+            {
+                await _unitOfWork.RollbackTransactionAsync(cancellationToken);
+                _logger.LogError(ex, "An error occurred while deleting person with ID: {PersonId}", id);
+                return ServiceResult<bool>.Failure("DeletePersonFailed");
+            }
         }
-
         // ================================
         // Change Email Operations (Security OTP Flow)
         // ================================

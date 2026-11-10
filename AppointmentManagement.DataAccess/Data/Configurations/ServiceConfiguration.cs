@@ -58,6 +58,12 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
                    .OnDelete(DeleteBehavior.Restrict)
                    .HasConstraintName("FK_Services_EditedByUser");
 
+            // =========================
+            // Query Filter
+            // =========================
+
+            builder.HasQueryFilter(x => !x.IsDeleted);
+
         }
     }
 }

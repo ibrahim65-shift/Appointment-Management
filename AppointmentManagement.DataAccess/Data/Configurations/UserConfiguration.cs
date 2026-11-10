@@ -66,6 +66,12 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
                 .HasForeignKey(x => x.EditedByUserId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_Users_EditedByUser");
+
+            // =========================
+            // Query Filter
+            // =========================
+
+            builder.HasQueryFilter(x => !x.IsDeleted);
         }
     }
 }

@@ -13,6 +13,7 @@ namespace AppointmentManagement.Business.Interfaces.UnitOfWork
         IRoleRepository Roles { get; }
         IAppointmentStatusRepository AppointmentStatuses { get; }
         IUserProfileRepository UserProfiles { get; }
+        IEmployeeRepository Employees { get; }
         Task BeginTransactionAsync(CancellationToken cancellationToken = default);
         Task CommitTransactionAsync(CancellationToken cancellationToken = default);
         Task RollbackTransactionAsync(CancellationToken cancellationToken = default);

@@ -231,4 +231,10 @@
   <data name="TimeZoneMaxLength" xml:space="preserve">
     <value>النطاق الزمني طويل جدا</value>
   </data>
+  <data name="InvalidPersonId" xml:space="preserve">
+    <value>معرف الشخص غير صالح</value>
+  </data>
+  <data name="InvalidEmployeeId" xml:space="preserve">
+    <value>معرف الموظف غير صالح</value>
+  </data>
 </root>

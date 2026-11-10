@@ -231,4 +231,10 @@
   <data name="TimeZoneMaxLength" xml:space="preserve">
     <value>Time zone is too long</value>
   </data>
+  <data name="InvalidPersonId" xml:space="preserve">
+    <value>Invalid Person Id</value>
+  </data>
+  <data name="InvalidEmployeeId" xml:space="preserve">
+    <value>Invalid employee Id</value>
+  </data>
 </root>

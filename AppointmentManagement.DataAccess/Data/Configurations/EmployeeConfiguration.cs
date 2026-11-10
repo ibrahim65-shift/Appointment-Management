@@ -63,6 +63,11 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_Employees_EditedByUser");
 
+            // =========================
+            // Query Filter
+            // =========================
+
+            builder.HasQueryFilter(x => !x.IsDeleted);
 
         }
     }

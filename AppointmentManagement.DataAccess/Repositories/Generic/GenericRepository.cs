@@ -18,6 +18,14 @@ namespace AppointmentManagement.DataAccess.Repositories.Generic
         {
             return await _dbSet.FindAsync(new object[]{ id}, cancellationToken);
         }
+        public async Task<T?> GetByAsync(Expression<Func<T, bool>> predicate,bool asNoTracking=true, CancellationToken cancellationToken = default)
+        {
+            IQueryable<T> query = _dbSet;
+            if (asNoTracking)
+                query = query.AsNoTracking();
+
+            return await query.FirstOrDefaultAsync(predicate, cancellationToken);
+        }
         public async Task<TResult?> GetProjectedAsync<TResult>(Expression<Func<T, bool>> predicate,
          Expression<Func<T, TResult>> selector, CancellationToken cancellationToken = default)
         {
@@ -27,7 +35,6 @@ namespace AppointmentManagement.DataAccess.Repositories.Generic
                 .Select(selector)
                 .FirstOrDefaultAsync(cancellationToken);
         }
-
         public async Task<IReadOnlyList<TResult>> GetProjectedListAsync<TResult>(Expression<Func<T, bool>>? predicate,
             Expression<Func<T, TResult>> selector, CancellationToken cancellationToken = default)
         {
@@ -118,6 +125,10 @@ namespace AppointmentManagement.DataAccess.Repositories.Generic
         {
             _dbSet.Update(entity);
         }
+        public void Remove(T entity)
+        {
+            _dbSet.Remove(entity);
+        }
         private void _ValidatePagination(int pageNumber, int pageSize)
         {
             if (pageNumber < 1)
@@ -126,7 +137,5 @@ namespace AppointmentManagement.DataAccess.Repositories.Generic
             if (pageSize < 1)
                 throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be greater than 0.");
         }
-
-     
     }
 }

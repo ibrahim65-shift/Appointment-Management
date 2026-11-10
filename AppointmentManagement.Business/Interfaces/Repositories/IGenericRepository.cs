@@ -9,6 +9,7 @@ namespace AppointmentManagement.Business.Interfaces.Repositories
         // 1. Write & Entity Operations (للـ CUD & Tracking)
         // ==========================================
         Task<T?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+        Task<T?> GetByAsync(Expression<Func<T,bool>> predicate, bool asNoTracking = true, CancellationToken cancellationToken = default);
         Task<IReadOnlyList<T>> FindAsync(Expression<Func<T, bool>> predicate, bool trackChanges = false, CancellationToken cancellationToken = default);
         Task<IReadOnlyList<T>> GetAllAsync(bool trackChanges = false, CancellationToken cancellationToken = default);
 
@@ -25,6 +26,7 @@ namespace AppointmentManagement.Business.Interfaces.Repositories
         Task AddAsync(T entity, CancellationToken cancellationToken = default);
         Task AddRange(IEnumerable<T> entities, CancellationToken cancellationToken = default);
         void Update(T entity);
+        void Remove(T entity);
 
         // ==========================================
         // 2. Projections (للـ Read Only / DTOs)
