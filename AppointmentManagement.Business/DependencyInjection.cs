@@ -11,6 +11,7 @@ using AppointmentManagement.Business.Services.Users;
 using AppointmentManagement.Business.Services.UserProfiles;
 using AppointmentManagement.Business.Services.Registration;
 using AppointmentManagement.Business.Services.Employees;
+using AppointmentManagement.Business.Services.Services;
 namespace AppointmentManagement.Business
 {
     public static class DependencyInjection
@@ -34,6 +35,7 @@ namespace AppointmentManagement.Business
             services.AddScoped<IUserProfileService, UserProfileService>();
             services.AddScoped<IUserRegistrationService, UserRegistrationService>();
             services.AddScoped<IEmployeeService,EmployeeService>();
+            services.AddScoped<IServiceService, ServiceService>();
 
 
             // ==================
@@ -46,6 +48,7 @@ namespace AppointmentManagement.Business
             services.AddScoped<UserProfileValidator>();
             services.AddScoped<UserRegistrationValidator>();
             services.AddScoped<EmployeeValidator>();
+            services.AddScoped<ServiceValidator>();
 
             return services;
         }
