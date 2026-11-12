@@ -25,6 +25,7 @@ namespace AppointmentManagement.DataAccess
             services.AddScoped<IUserProfileRepository, UserProfileRepository>();
             services.AddScoped<IEmployeeRepository, EmployeeRepository>();
             services.AddScoped<IServiceRepository, ServiceRepository>();
+            services.AddScoped<ITimeSlotRepository, TimeSlotRepository>();
 
             return services;
         }

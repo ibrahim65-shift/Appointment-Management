@@ -237,4 +237,7 @@
   <data name="InvalidEmployeeId" xml:space="preserve">
     <value>Invalid employee Id</value>
   </data>
+  <data name="EmployeeNotFound" xml:space="preserve">
+    <value>Employee not found</value>
+  </data>
 </root>
