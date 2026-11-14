@@ -123,9 +123,6 @@
   <data name="DurationMinutesInvalid" xml:space="preserve">
     <value>دقائق المدة المقدرة غير صالحة</value>
   </data>
-  <data name="InvalidServiceId" xml:space="preserve">
-    <value>معرف الخدمة غير صالح</value>
-  </data>
   <data name="PriceInvalid" xml:space="preserve">
     <value>السعر غير صالح</value>
   </data>
@@ -137,8 +134,5 @@
   </data>
   <data name="ServiceNameRequired" xml:space="preserve">
     <value>اسم الخدمة مطلوب</value>
-  </data>
-  <data name="ServiceNotFound" xml:space="preserve">
-    <value>الخدمة غير موجودة</value>
   </data>
 </root>

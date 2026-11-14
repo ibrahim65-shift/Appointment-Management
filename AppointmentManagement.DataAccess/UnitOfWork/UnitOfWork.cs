@@ -24,6 +24,8 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
 
         public ITimeSlotRepository TimeSlots { get; }
 
+        public IEmployeeServiceRepository EmployeeServices{ get; }
+
         public UnitOfWork(
             AppointmentManagementDbContext context,
             IPersonRepository personRepository,
@@ -37,7 +39,8 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
             IUserProfileRepository userProfileRepository,
             IEmployeeRepository employeeRepository,
             IServiceRepository serviceRepository,
-            ITimeSlotRepository timeSlotRepository
+            ITimeSlotRepository timeSlotRepository,
+            IEmployeeServiceRepository employeeServiceRepository
             )
         {
             _context = context;
@@ -53,6 +56,7 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
             Employees = employeeRepository;
             Services = serviceRepository;
             TimeSlots = timeSlotRepository;
+            EmployeeServices = employeeServiceRepository;
         }
 
         public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)

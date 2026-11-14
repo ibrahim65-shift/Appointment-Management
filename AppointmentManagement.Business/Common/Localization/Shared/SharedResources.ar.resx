@@ -240,4 +240,10 @@
   <data name="EmployeeNotFound" xml:space="preserve">
     <value>الموظف غير موجود</value>
   </data>
+  <data name="InvalidServiceId" xml:space="preserve">
+    <value>معرف الخدمة غير صالح</value>
+  </data>
+  <data name="ServiceNotFound" xml:space="preserve">
+    <value>الخدمة غير موجودة</value>
+  </data>
 </root>
