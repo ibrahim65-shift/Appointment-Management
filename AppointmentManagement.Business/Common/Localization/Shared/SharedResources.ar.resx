@@ -246,4 +246,10 @@
   <data name="ServiceNotFound" xml:space="preserve">
     <value>الخدمة غير موجودة</value>
   </data>
+  <data name="InvalidAppointmentId" xml:space="preserve">
+    <value>معرف الموعد غير صالح</value>
+  </data>
+  <data name="AppointmentNotFound" xml:space="preserve">
+    <value>الموعد غير موجود</value>
+  </data>
 </root>

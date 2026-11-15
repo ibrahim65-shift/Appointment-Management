@@ -246,4 +246,10 @@
   <data name="ServiceNotFound" xml:space="preserve">
     <value>Service not found</value>
   </data>
+  <data name="InvalidAppointmentId" xml:space="preserve">
+    <value>Invalid appointment id</value>
+  </data>
+  <data name="AppointmentNotFound" xml:space="preserve">
+    <value>Appointment not found</value>
+  </data>
 </root>
