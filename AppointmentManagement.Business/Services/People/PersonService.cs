@@ -52,7 +52,6 @@ namespace AppointmentManagement.Business.Services.People
             if (!_currentUser.TryGetUserId(out int currentUserId))
                 return ServiceResult<PersonDto>.Unauthorized("UserNotAuthenticated");
 
-            // التحقق من الملكية بناءً على هيكل قاعدة البيانات (Users -> PersonID)
             if (!_currentUser.HasAdminOrEmployeeRole())
             {
                 bool isOwner = await _unitOfWork.Users.ExistsAsync(u => u.UserId == currentUserId && u.PersonId == id, cancellationToken);
