@@ -16,6 +16,7 @@ using AppointmentManagement.Business.Services.TimeSlots;
 using AppointmentManagement.Business.Services.EmployeeServices;
 using AppointmentManagement.Business.Services.Payments;
 using AppointmentManagement.Business.Services.Appointments;
+using AppointmentManagement.Business.Services.Reviews;
 namespace AppointmentManagement.Business
 {
     public static class DependencyInjection
@@ -44,6 +45,7 @@ namespace AppointmentManagement.Business
             services.AddScoped<IEmployeeServiceAssignmentService, EmployeeServiceAssignmentService>();
             services.AddScoped<IPaymentService, PaymentService>();
             services.AddScoped<IAppointmentService, AppointmentService>();
+            services.AddScoped<IReviewService, ReviewService>();
 
 
             // ==================
@@ -61,6 +63,7 @@ namespace AppointmentManagement.Business
             services.AddScoped<EmployeeServiceValidator>();
             services.AddScoped<PaymentValidator>();
             services.AddScoped<AppointmentValidator>();
+            services.AddScoped<ReviewValidator>();
 
             return services;
         }
