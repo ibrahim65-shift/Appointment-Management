@@ -135,7 +135,7 @@ namespace AppointmentManagement.Business.Services.Reviews
 
             var createdDto = await _unitOfWork.Reviews.GetProjectedAsync(r => r.ReviewId == entity.ReviewId,ReviewProjection,cancellationToken);
 
-            return ServiceResult<ReviewDto>.Ok(createdDto!);
+            return ServiceResult<ReviewDto>.Created(createdDto!);
         }
         public async Task<ServiceResult<bool>> UpdateAsync(int reviewId, UpdateReviewDto dto, CancellationToken cancellationToken = default)
         {

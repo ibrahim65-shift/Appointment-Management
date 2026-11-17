@@ -157,7 +157,7 @@ namespace AppointmentManagement.Business.Services.Services
             _logger.LogInformation("Service created successfully. ServiceId: {ServiceId} by User: {UserId}", entity.ServiceId, currentUserId);
 
             var createdDto = await _unitOfWork.Services.GetProjectedAsync(s => s.ServiceId == entity.ServiceId, ServiceProjection, cancellationToken);
-            return ServiceResult<ServiceDto>.Ok(createdDto!);
+            return ServiceResult<ServiceDto>.Created(createdDto!);
         }
         public async Task<ServiceResult<bool>> UpdateAsync(int serviceId, UpdateServiceDto dto, CancellationToken cancellationToken = default)
         {

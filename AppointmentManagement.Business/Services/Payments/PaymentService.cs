@@ -183,7 +183,7 @@ namespace AppointmentManagement.Business.Services.Payments
                 entity.PaymentId, entity.AppointmentId, currentUserId);
 
             var createdDto = await _unitOfWork.Payments.GetProjectedAsync(p => p.PaymentId == entity.PaymentId, PaymentProjection, cancellationToken);
-            return ServiceResult<PaymentDto>.Ok(createdDto!);
+            return ServiceResult<PaymentDto>.Created(createdDto!);
         }
         public async Task<ServiceResult<bool>> UpdateAsync(int paymentId, UpdatePaymentDto dto, CancellationToken cancellationToken = default)
         {

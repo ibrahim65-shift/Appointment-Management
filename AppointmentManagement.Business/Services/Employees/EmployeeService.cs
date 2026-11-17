@@ -212,7 +212,7 @@ namespace AppointmentManagement.Business.Services.Employees
 
                 var createdDto = await _unitOfWork.Employees.GetProjectedAsync(e => e.EmployeeId == entity.EmployeeId, EmployeeProjection, cancellationToken);
 
-                return ServiceResult<EmployeeDto>.Ok(createdDto!);
+                return ServiceResult<EmployeeDto>.Created(createdDto!);
             }
             catch (Exception ex)
             {

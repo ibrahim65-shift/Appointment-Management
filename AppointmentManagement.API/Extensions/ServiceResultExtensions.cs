@@ -18,6 +18,11 @@ namespace AppointmentManagement.API.Extensions
 
             if (result.Success)
             {
+                if (result.IsCreated)
+                {
+                    return controller.StatusCode(StatusCodes.Status201Created,result.Data);
+                }
+
                 return controller.Ok(result.Data);
             }
 

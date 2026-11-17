@@ -183,7 +183,7 @@ namespace AppointmentManagement.Business.Services.Users
             _logger.LogInformation("User created successfully. UserId: {UserId}, CreatedBy: {CreatedBy}", entity.UserId, currentUserId);
 
             var createdUserDto = await _unitOfWork.Users.GetProjectedAsync(u => u.UserId == entity.UserId, UserProjection, cancellationToken);
-            return ServiceResult<UserDto>.Ok(createdUserDto!);
+            return ServiceResult<UserDto>.Created(createdUserDto!);
         }
         public async Task<ServiceResult<bool>> UpdateUserRoleAsync(int targetUserId, int newRoleId, CancellationToken cancellationToken = default)
         {

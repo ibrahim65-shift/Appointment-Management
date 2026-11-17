@@ -5,6 +5,7 @@ namespace AppointmentManagement.Business.Common.Results;
 public class ServiceResult<T>
 {
     public bool Success { get; private init; }
+    public bool IsCreated { get; private init; }
     public T? Data { get; private init; }
     public IReadOnlyList<ServiceError> Errors { get; private init; } = [];
 
@@ -13,6 +14,16 @@ public class ServiceResult<T>
         return new ServiceResult<T>
         {
             Success = true,
+            IsCreated = false,
+            Data = data
+        };
+    }
+    public static ServiceResult<T> Created(T data)
+    {
+        return new ServiceResult<T>
+        {
+            Success = true,
+            IsCreated = true,
             Data = data
         };
     }

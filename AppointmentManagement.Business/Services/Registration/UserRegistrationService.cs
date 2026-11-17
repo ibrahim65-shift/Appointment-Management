@@ -89,7 +89,7 @@ namespace AppointmentManagement.Business.Services.Registration
 
                 _logger.LogInformation("New user registered successfully. UserId: {UserId}, UserName: {UserName}", user.UserId, user.UserName);
 
-                return ServiceResult<UserDto>.Ok(new UserDto
+                return ServiceResult<UserDto>.Created(new UserDto
                 {
                     UserId = user.UserId,
                     FullName = (person.FirstName ?? "") + " " + (person.SecondName ?? "") + " " + (person.ThirdName != null ? person.ThirdName + " " : "") + (person.LastName ?? ""),

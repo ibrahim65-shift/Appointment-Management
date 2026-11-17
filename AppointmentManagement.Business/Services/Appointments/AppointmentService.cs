@@ -241,7 +241,7 @@ namespace AppointmentManagement.Business.Services.Appointments
             var createdDto = await _unitOfWork.Appointments.GetProjectedAsync(a => a.AppointmentId == entity.AppointmentId,
                 AppointmentProjection,cancellationToken);
 
-            return ServiceResult<AppointmentDto>.Ok(createdDto!);
+            return ServiceResult<AppointmentDto>.Created(createdDto!);
         }
         public async Task<ServiceResult<bool>> UpdateAsync(int appointmentId, UpdateAppointmentDto dto, CancellationToken cancellationToken = default)
         {

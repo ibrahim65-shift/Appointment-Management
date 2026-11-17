@@ -153,7 +153,7 @@ namespace AppointmentManagement.Business.Services.TimeSlots
                 entity.TimeSlotId, entity.EmployeeId, currentUserId);
 
             var createdDto = await _unitOfWork.TimeSlots.GetProjectedAsync(ts => ts.TimeSlotId == entity.TimeSlotId, TimeSlotProjection, cancellationToken);
-            return ServiceResult<TimeSlotDto>.Ok(createdDto!);
+            return ServiceResult<TimeSlotDto>.Created(createdDto!);
         }
         public async Task<ServiceResult<bool>> UpdateAsync(int timeSlotId, UpdateTimeSlotDto dto, CancellationToken cancellationToken = default)
         {

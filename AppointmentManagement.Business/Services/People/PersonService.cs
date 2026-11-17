@@ -194,7 +194,7 @@ namespace AppointmentManagement.Business.Services.People
                 MobilePhone = person.MobilePhone
             };
 
-            return ServiceResult<PersonDto>.Ok(resultDto);
+            return ServiceResult<PersonDto>.Created(resultDto);
         }
         public async Task<ServiceResult<bool>> UpdatePersonAsync(int id, UpdatePersonDto dto, CancellationToken cancellationToken = default)
         {
