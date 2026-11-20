@@ -6,6 +6,6 @@ namespace AppointmentManagement.Business.Common.Results
     {
         public enServiceErrorType Type { get; init; }
         public string Code { get; init; } = string.Empty;
-        public ValidationResult? Validation {  get; init; }
+        public ValidationResult? Validation { get; init; }
     }
 }

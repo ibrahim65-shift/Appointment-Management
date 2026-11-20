@@ -8,7 +8,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Payment> builder)
         {
-            builder.ToTable("Payments" , table=> 
+            builder.ToTable("Payments", table =>
             {
                 table.HasCheckConstraint("CK_Payments_Amount", "[Amount] > 0");
             });

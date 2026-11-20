@@ -8,12 +8,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AppointmentManagement.DataAccess.Repositories
 {
-    public class AccountChangeRequestRepository : GenericRepository<AccountChangeRequest>,IAccountChangeRequestRepository
+    public class AccountChangeRequestRepository : GenericRepository<AccountChangeRequest>, IAccountChangeRequestRepository
     {
         private readonly DbSet<AccountChangeRequest> _accountChangeRequests;
 
         public AccountChangeRequestRepository(AppointmentManagementDbContext context)
-            :base(context)
+            : base(context)
         {
             _accountChangeRequests = context.Set<AccountChangeRequest>();
         }

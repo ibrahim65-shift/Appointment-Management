@@ -81,7 +81,7 @@ namespace AppointmentManagement.Business.Services
         // ==========================================
         // Helper Method
         // ==========================================
-        private async Task<ServiceResult<IEnumerable<TDto>>> GetOrSetCacheAsync<TDto>(string cacheKey,string notFoundMessage,
+        private async Task<ServiceResult<IEnumerable<TDto>>> GetOrSetCacheAsync<TDto>(string cacheKey, string notFoundMessage,
             Func<IUnitOfWork, Task<IEnumerable<TDto>>> fetchAction, CancellationToken cancellationToken)
         {
             if (_memoryCache.TryGetValue(cacheKey, out IEnumerable<TDto>? cachedData) && cachedData is not null)
@@ -89,9 +89,9 @@ namespace AppointmentManagement.Business.Services
                 return ServiceResult<IEnumerable<TDto>>.Ok(cachedData);
             }
 
-            using( var scope = _scopeFactory.CreateScope())
+            using (var scope = _scopeFactory.CreateScope())
             {
-                var unitOfWork =  scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+                var unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
 
                 var data = await fetchAction(unitOfWork);
 

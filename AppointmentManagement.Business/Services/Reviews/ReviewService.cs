@@ -42,7 +42,7 @@ namespace AppointmentManagement.Business.Services.Reviews
             if (id <= 0)
                 return ServiceResult<ReviewDto>.ValidationError("InvalidReviewId");
 
-            var review = await _unitOfWork.Reviews.GetProjectedAsync(r => r.ReviewId == id,ReviewProjection,cancellationToken);
+            var review = await _unitOfWork.Reviews.GetProjectedAsync(r => r.ReviewId == id, ReviewProjection, cancellationToken);
             if (review is null)
                 return ServiceResult<ReviewDto>.NotFound("ReviewNotFound");
 
@@ -53,7 +53,7 @@ namespace AppointmentManagement.Business.Services.Reviews
             if (appointmentId <= 0)
                 return ServiceResult<ReviewDto>.ValidationError("InvalidAppointmentId");
 
-            var review = await _unitOfWork.Reviews.GetProjectedAsync(r => r.AppointmentId == appointmentId,ReviewProjection,cancellationToken);
+            var review = await _unitOfWork.Reviews.GetProjectedAsync(r => r.AppointmentId == appointmentId, ReviewProjection, cancellationToken);
             if (review is null)
                 return ServiceResult<ReviewDto>.NotFound("ReviewNotFound");
 
@@ -133,7 +133,7 @@ namespace AppointmentManagement.Business.Services.Reviews
             _logger.LogInformation("Review created successfully. ReviewID: {ReviewId} for Appointment ID: {AppointmentId}",
                 entity.ReviewId, dto.AppointmentID);
 
-            var createdDto = await _unitOfWork.Reviews.GetProjectedAsync(r => r.ReviewId == entity.ReviewId,ReviewProjection,cancellationToken);
+            var createdDto = await _unitOfWork.Reviews.GetProjectedAsync(r => r.ReviewId == entity.ReviewId, ReviewProjection, cancellationToken);
 
             return ServiceResult<ReviewDto>.Created(createdDto!);
         }
@@ -185,7 +185,7 @@ namespace AppointmentManagement.Business.Services.Reviews
             if (reviewEntity.CreatedByUserId != currentUserId && !_currentUser.IsInRole(enRole.Admin))
                 return ServiceResult<bool>.Forbidden("NotAllowed");
 
-            _unitOfWork.Reviews.Remove(reviewEntity); 
+            _unitOfWork.Reviews.Remove(reviewEntity);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             _logger.LogInformation("Review deleted successfully. ReviewID: {ReviewId} by User: {UserId}", reviewId, currentUserId);

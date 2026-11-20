@@ -8,7 +8,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<TimeSlot> builder)
         {
-            builder.ToTable("TimeSlots", table => 
+            builder.ToTable("TimeSlots", table =>
             {
                 table.HasCheckConstraint("CK_TimeSlots_TimeRange", "[StartTime]<[EndTime]");
             });
@@ -57,7 +57,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
 
             builder.HasOne(x => x.Employee)
                 .WithMany(x => x.TimeSlots)
-                .HasForeignKey(x=>x.EmployeeId)
+                .HasForeignKey(x => x.EmployeeId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_TimeSlots_Employee");
         }

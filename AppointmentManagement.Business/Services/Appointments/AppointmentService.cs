@@ -239,7 +239,7 @@ namespace AppointmentManagement.Business.Services.Appointments
                 entity.AppointmentId, customerUserId, dto.EmployeeID);
 
             var createdDto = await _unitOfWork.Appointments.GetProjectedAsync(a => a.AppointmentId == entity.AppointmentId,
-                AppointmentProjection,cancellationToken);
+                AppointmentProjection, cancellationToken);
 
             return ServiceResult<AppointmentDto>.Created(createdDto!);
         }
@@ -440,8 +440,8 @@ namespace AppointmentManagement.Business.Services.Appointments
         }
         private async Task<int?> GetEmployeeIdByUserIdAsync(int userId, CancellationToken cancellationToken)
         {
-             return await _unitOfWork.Employees.GetProjectedAsync(e => e.Person.User != null && e.Person.User.UserId == userId,
-             e => (int?)e.EmployeeId,cancellationToken);
+            return await _unitOfWork.Employees.GetProjectedAsync(e => e.Person.User != null && e.Person.User.UserId == userId,
+            e => (int?)e.EmployeeId, cancellationToken);
         }
 
         private static readonly Expression<Func<Appointment, AppointmentDto>> AppointmentProjection = a => new AppointmentDto

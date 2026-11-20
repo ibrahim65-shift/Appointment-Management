@@ -27,8 +27,8 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
             // Indexes
             //===================
 
-            builder.HasIndex(x=>x.StatusName).IsUnique().HasDatabaseName("UQ_AppointmentStatuses_StatusName");
-                   
+            builder.HasIndex(x => x.StatusName).IsUnique().HasDatabaseName("UQ_AppointmentStatuses_StatusName");
+
         }
     }
 }

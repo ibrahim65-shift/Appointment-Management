@@ -8,7 +8,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Appointment> builder)
         {
-            builder.ToTable("Appointments" , table=>
+            builder.ToTable("Appointments", table =>
             {
                 table.HasCheckConstraint("CK_Appointments_DateRange", "[AppointmentStartDate]<[AppointmentEndDate]");
                 table.HasTrigger("TR_Appointments_PreventOverlap");
@@ -92,20 +92,20 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
                  .OnDelete(DeleteBehavior.Restrict)
                  .HasConstraintName("FK_Appointments_Service");
 
-            builder.HasOne(x=>x.CustomerUser)
-                .WithMany(x=>x.CustomerAppointments)
+            builder.HasOne(x => x.CustomerUser)
+                .WithMany(x => x.CustomerAppointments)
                 .HasForeignKey(x => x.CustomerUserId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_Appointments_CustomerUser");
 
-            builder.HasOne(x=>x.CreatedByUser)
-                .WithMany(x=>x.CreatedAppointments)
+            builder.HasOne(x => x.CreatedByUser)
+                .WithMany(x => x.CreatedAppointments)
                 .HasForeignKey(x => x.CreatedByUserId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_Appointments_CreatedByUser");
 
-            builder.HasOne(x=>x.EditedByUser)
-                .WithMany(x=>x.EditedAppointments)
+            builder.HasOne(x => x.EditedByUser)
+                .WithMany(x => x.EditedAppointments)
                 .HasForeignKey(x => x.EditedByUserId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_Appointments_EditedByUser");

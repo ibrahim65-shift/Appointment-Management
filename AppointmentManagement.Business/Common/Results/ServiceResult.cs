@@ -32,7 +32,7 @@ public class ServiceResult<T>
         ArgumentNullException.ThrowIfNull(errors);
 
         if (errors.Length == 0)
-            throw new ArgumentException("At least one service error is required.",nameof(errors));
+            throw new ArgumentException("At least one service error is required.", nameof(errors));
 
         return new ServiceResult<T>
         {

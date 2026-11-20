@@ -52,7 +52,7 @@ namespace AppointmentManagement.Business.Services.Services
         public async Task<ServiceResult<ServiceDto>> GetByServiceNameAsync(string serviceName, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(serviceName))
-                return ServiceResult<ServiceDto>.ValidationError("ServiceNameRequired"); 
+                return ServiceResult<ServiceDto>.ValidationError("ServiceNameRequired");
 
             if (!_currentUser.TryGetUserId(out _))
                 return ServiceResult<ServiceDto>.Unauthorized("UserNotAuthenticated");
@@ -83,7 +83,7 @@ namespace AppointmentManagement.Business.Services.Services
         public async Task<ServiceResult<ServiceDetailsDto>> GetDetailsByServiceNameAsync(string serviceName, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(serviceName))
-                return ServiceResult<ServiceDetailsDto>.ValidationError("ServiceNameRequired"); 
+                return ServiceResult<ServiceDetailsDto>.ValidationError("ServiceNameRequired");
 
             if (!_currentUser.TryGetUserId(out _))
                 return ServiceResult<ServiceDetailsDto>.Unauthorized("UserNotAuthenticated");
@@ -234,7 +234,7 @@ namespace AppointmentManagement.Business.Services.Services
                 return ServiceResult<bool>.Unauthorized("UserNotAuthenticated");
 
             if (!_currentUser.IsInRole(enRole.Admin))
-                return ServiceResult<bool>.Forbidden("NotAllowed"); 
+                return ServiceResult<bool>.Forbidden("NotAllowed");
 
             var serviceEntity = await _unitOfWork.Services.GetByIdAsync(serviceId, cancellationToken);
             if (serviceEntity is null)

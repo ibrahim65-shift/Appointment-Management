@@ -10,7 +10,7 @@ namespace AppointmentManagement.API.Extensions
     public static class ServiceResultExtensions
     {
         public static IActionResult ToActionResult<T>(this ControllerBase controller,
-            ServiceResult<T> result,IStringLocalizer serviceLocalizer) 
+            ServiceResult<T> result, IStringLocalizer serviceLocalizer)
         {
             ArgumentNullException.ThrowIfNull(controller);
             ArgumentNullException.ThrowIfNull(result);
@@ -20,7 +20,7 @@ namespace AppointmentManagement.API.Extensions
             {
                 if (result.IsCreated)
                 {
-                    return controller.StatusCode(StatusCodes.Status201Created,result.Data);
+                    return controller.StatusCode(StatusCodes.Status201Created, result.Data);
                 }
 
                 return controller.Ok(result.Data);
@@ -45,7 +45,7 @@ namespace AppointmentManagement.API.Extensions
                             new ApiError
                             {
                                 Type = enServiceErrorType.Failure.ToString(),
-                                Message = unifiedLocalizer["UnexpectedError"] 
+                                Message = unifiedLocalizer["UnexpectedError"]
                             }
                         }
                     });
@@ -59,7 +59,7 @@ namespace AppointmentManagement.API.Extensions
                     Type = error.Type.ToString(),
 
                     Message = error.Type == enServiceErrorType.ValidationFail
-                        ? unifiedLocalizer["ValidationFailed"] 
+                        ? unifiedLocalizer["ValidationFailed"]
                         : error.Code is not null ? unifiedLocalizer[error.Code] : null,
 
                     Validation = error.Validation is null || error.Validation.Errors.Count == 0
@@ -69,7 +69,7 @@ namespace AppointmentManagement.API.Extensions
                             Errors = error.Validation.Errors.Select(e => new ApiValidationError
                             {
                                 Field = e.FieldName,
-                                Message = unifiedLocalizer[e.MessageKey] 
+                                Message = unifiedLocalizer[e.MessageKey]
                             }).ToList()
                         }
                 }).ToList()

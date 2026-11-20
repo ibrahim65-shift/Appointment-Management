@@ -70,7 +70,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> LoginAsync([FromBody] LoginRequestDto dto,CancellationToken cancellation = default)
+        public async Task<IActionResult> LoginAsync([FromBody] LoginRequestDto dto, CancellationToken cancellation = default)
         {
             _logger.LogInformation("API Request: Login attempt received for user: {UserName}", dto?.UserName);
 
@@ -98,7 +98,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> LogoutAsync([FromBody] LogoutRequestDto dto,CancellationToken cancellation = default)
+        public async Task<IActionResult> LogoutAsync([FromBody] LogoutRequestDto dto, CancellationToken cancellation = default)
         {
             _logger.LogInformation("API Request: Logout request received.");
 
@@ -131,7 +131,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> RefreshTokenAsync([FromBody] RefreshTokenRequestDto dto,CancellationToken cancellation = default)
+        public async Task<IActionResult> RefreshTokenAsync([FromBody] RefreshTokenRequestDto dto, CancellationToken cancellation = default)
         {
             _logger.LogInformation("API Request: Refresh token request received.");
 

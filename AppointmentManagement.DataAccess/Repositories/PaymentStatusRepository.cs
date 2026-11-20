@@ -6,9 +6,9 @@ using AppointmentManagement.Domain.Entities;
 
 namespace AppointmentManagement.DataAccess.Repositories
 {
-    public class PaymentStatusRepository:GenericRepository<PaymentStatus>,IPaymentStatusRepository
+    public class PaymentStatusRepository : GenericRepository<PaymentStatus>, IPaymentStatusRepository
     {
-        public PaymentStatusRepository(AppointmentManagementDbContext context):base(context)
+        public PaymentStatusRepository(AppointmentManagementDbContext context) : base(context)
         {
         }
     }

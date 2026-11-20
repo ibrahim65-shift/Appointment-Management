@@ -5,10 +5,8 @@ using AppointmentManagement.Business.Common.Pagination;
 using AppointmentManagement.Business.DTOs.Employees;
 using AppointmentManagement.Business.Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
-using Microsoft.Extensions.Logging;
 using System.ComponentModel.DataAnnotations;
 
 namespace AppointmentManagement.API.Controllers

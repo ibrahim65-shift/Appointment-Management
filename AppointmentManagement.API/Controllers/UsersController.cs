@@ -6,7 +6,6 @@ using AppointmentManagement.Business.DTOs.Users;
 using AppointmentManagement.Business.Interfaces.Services;
 using AppointmentManagement.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using System.ComponentModel.DataAnnotations;

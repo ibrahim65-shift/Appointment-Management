@@ -1,9 +1,7 @@
-﻿using AppointmentManagement.Domain.Common;
-
-namespace AppointmentManagement.Domain.Entities
+﻿namespace AppointmentManagement.Domain.Entities
 {
 
-    public class User 
+    public class User
     {
         public int UserId { get; set; }
         public int PersonId { get; set; }

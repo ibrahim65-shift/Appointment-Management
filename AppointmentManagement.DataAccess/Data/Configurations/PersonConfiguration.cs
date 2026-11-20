@@ -45,13 +45,13 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
             //==================
 
             builder.HasOne(x => x.CreatedByUser)
-                   .WithMany(x=>x.CreatedPeople)
+                   .WithMany(x => x.CreatedPeople)
                    .HasForeignKey(x => x.CreatedByUserId)
                    .OnDelete(DeleteBehavior.Restrict)
                    .HasConstraintName("FK_People_CreatedByUser");
 
             builder.HasOne(x => x.EditedByUser)
-                   .WithMany(x=>x.EditedPeople)
+                   .WithMany(x => x.EditedPeople)
                    .HasForeignKey(x => x.EditedByUserId)
                    .OnDelete(DeleteBehavior.Restrict)
                    .HasConstraintName("FK_People_EditedByUser");

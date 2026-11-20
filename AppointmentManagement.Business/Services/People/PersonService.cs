@@ -9,8 +9,6 @@ using AppointmentManagement.Domain.Entities;
 using AppointmentManagement.Domain.Enums;
 using Microsoft.Extensions.Logging;
 using System.Linq.Expressions;
-using System.Security.Cryptography;
-using System.Text;
 
 namespace AppointmentManagement.Business.Services.People
 {
@@ -253,7 +251,7 @@ namespace AppointmentManagement.Business.Services.People
                 person.EditedByUserId = currentUserId;
                 _unitOfWork.People.Update(person);
 
-                var employee = await _unitOfWork.Employees.GetByAsync(e => e.PersonId == id,false, cancellationToken);
+                var employee = await _unitOfWork.Employees.GetByAsync(e => e.PersonId == id, false, cancellationToken);
                 if (employee is not null && !employee.IsDeleted)
                 {
                     employee.IsActive = false;
@@ -263,7 +261,7 @@ namespace AppointmentManagement.Business.Services.People
                     _unitOfWork.Employees.Update(employee);
                 }
 
-                var user = await _unitOfWork.Users.GetByAsync(u => u.PersonId == id,false, cancellationToken);
+                var user = await _unitOfWork.Users.GetByAsync(u => u.PersonId == id, false, cancellationToken);
                 if (user is not null)
                 {
                     user.IsActive = false;
@@ -272,10 +270,10 @@ namespace AppointmentManagement.Business.Services.People
                     user.EditedByUserId = currentUserId;
                     _unitOfWork.Users.Update(user);
 
-                    var userProfile = await _unitOfWork.UserProfiles.GetByAsync(p=>p.UserId == user.UserId,false, cancellationToken);
+                    var userProfile = await _unitOfWork.UserProfiles.GetByAsync(p => p.UserId == user.UserId, false, cancellationToken);
                     if (userProfile is not null)
                     {
-                        _unitOfWork.UserProfiles.Remove(userProfile); 
+                        _unitOfWork.UserProfiles.Remove(userProfile);
                     }
                 }
 
@@ -328,7 +326,7 @@ namespace AppointmentManagement.Business.Services.People
 
             var changeRequest = new AccountChangeRequest
             {
-                UserId = userId.Value, 
+                UserId = userId.Value,
                 ChangeType = enAccountChangeType.Email,
                 NewValue = dto.Email,
                 VerificationCodeHash = otpHash,
@@ -540,16 +538,16 @@ namespace AppointmentManagement.Business.Services.People
 
         private static readonly Expression<Func<Person, PersonDetailsDto>>
             PersonDetailsProjection = p => new PersonDetailsDto
-        {
-            PersonId = p.PersonId,
-            FullName = p.FirstName + " " + p.SecondName + " " + (p.ThirdName ?? "") + " " + p.LastName,
-            Email = p.Email,
-            MobilePhone = p.MobilePhone,
-            IsDeleted = p.IsDeleted,
-            CreatedDate = p.CreatedDate,
-            CreatedByUserId = p.CreatedByUserId,
-            EditedDate = p.EditedDate,
-            EditedByUserId = p.EditedByUserId
-        };
+            {
+                PersonId = p.PersonId,
+                FullName = p.FirstName + " " + p.SecondName + " " + (p.ThirdName ?? "") + " " + p.LastName,
+                Email = p.Email,
+                MobilePhone = p.MobilePhone,
+                IsDeleted = p.IsDeleted,
+                CreatedDate = p.CreatedDate,
+                CreatedByUserId = p.CreatedByUserId,
+                EditedDate = p.EditedDate,
+                EditedByUserId = p.EditedByUserId
+            };
     }
 }

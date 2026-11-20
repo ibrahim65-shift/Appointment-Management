@@ -83,9 +83,9 @@ try
     {
         options.AddFixedWindowLimiter("AuthPolicy", opt =>
         {
-            opt.PermitLimit = 5;                    
-            opt.Window = TimeSpan.FromMinutes(1);   
-            opt.QueueLimit = 0;                     
+            opt.PermitLimit = 5;
+            opt.Window = TimeSpan.FromMinutes(1);
+            opt.QueueLimit = 0;
             opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
         });
 
@@ -215,7 +215,7 @@ try
 
     app.UseAuthorization();
 
-    app.MapControllers(); 
+    app.MapControllers();
 
     app.Run();
 }

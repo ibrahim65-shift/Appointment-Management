@@ -1,7 +1,4 @@
-﻿
-using AppointmentManagement.Domain.Common;
-
-namespace AppointmentManagement.Domain.Entities
+﻿namespace AppointmentManagement.Domain.Entities
 {
 
     public class Person

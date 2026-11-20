@@ -1,11 +1,9 @@
-﻿using AppointmentManagement.Business.Common.Localization.Auth;
-using AppointmentManagement.Business.Common.Validation;
+﻿using AppointmentManagement.Business.Common.Validation;
 using AppointmentManagement.Business.DTOs.Auth;
-using Microsoft.Extensions.Localization;
 
 namespace AppointmentManagement.Business.Services.Auth
 {
-  
+
     public class AuthValidator
     {
 

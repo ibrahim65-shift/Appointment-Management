@@ -16,9 +16,9 @@ namespace AppointmentManagement.DataAccess.Repositories.Generic
         }
         public async Task<T?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         {
-            return await _dbSet.FindAsync(new object[]{ id}, cancellationToken);
+            return await _dbSet.FindAsync(new object[] { id }, cancellationToken);
         }
-        public async Task<T?> GetByAsync(Expression<Func<T, bool>> predicate,bool asNoTracking=true, CancellationToken cancellationToken = default)
+        public async Task<T?> GetByAsync(Expression<Func<T, bool>> predicate, bool asNoTracking = true, CancellationToken cancellationToken = default)
         {
             IQueryable<T> query = _dbSet;
             if (asNoTracking)
@@ -52,12 +52,12 @@ namespace AppointmentManagement.DataAccess.Repositories.Generic
             IQueryable<T> query = trackChanges ? _dbSet : _dbSet.AsNoTracking();
             return await query.Where(predicate).ToListAsync(cancellationToken);
         }
-        public async Task<IReadOnlyList<T>> GetAllAsync(bool trackChanges = false,CancellationToken cancellationToken = default)
+        public async Task<IReadOnlyList<T>> GetAllAsync(bool trackChanges = false, CancellationToken cancellationToken = default)
         {
             IQueryable<T> query = trackChanges ? _dbSet : _dbSet.AsNoTracking();
             return await query.ToListAsync(cancellationToken);
         }
-        public async Task<PagedResult<TResult>> GetPageAsync<TProperty, TResult>(int pageNumber,int pageSize,
+        public async Task<PagedResult<TResult>> GetPageAsync<TProperty, TResult>(int pageNumber, int pageSize,
             Expression<Func<T, TProperty>>? orderBy,
             Expression<Func<T, TResult>> selector,
             Expression<Func<T, bool>>? predicate = null,
@@ -107,7 +107,7 @@ namespace AppointmentManagement.DataAccess.Repositories.Generic
         }
         public async Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null, CancellationToken cancellationToken = default)
         {
-            if(predicate ==null)
+            if (predicate == null)
                 return await _dbSet.CountAsync(cancellationToken);
 
             return await _dbSet.CountAsync(predicate, cancellationToken);
@@ -116,12 +116,12 @@ namespace AppointmentManagement.DataAccess.Repositories.Generic
         {
             await _dbSet.AddAsync(entity, cancellationToken);
         }
-        public async Task AddRange(IEnumerable<T> entities , CancellationToken cancellationToken = default)
+        public async Task AddRange(IEnumerable<T> entities, CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(entities);
-            await _dbSet.AddRangeAsync(entities,cancellationToken);
+            await _dbSet.AddRangeAsync(entities, cancellationToken);
         }
-        public  void Update(T entity)
+        public void Update(T entity)
         {
             _dbSet.Update(entity);
         }

@@ -6,11 +6,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AppointmentManagement.DataAccess.Repositories
 {
-    public class PersonRepository : GenericRepository<Person>,IPersonRepository
+    public class PersonRepository : GenericRepository<Person>, IPersonRepository
     {
         private readonly DbSet<Person> _people;
 
-        public PersonRepository(AppointmentManagementDbContext context):base(context)
+        public PersonRepository(AppointmentManagementDbContext context) : base(context)
         {
             _people = context.Set<Person>();
         }

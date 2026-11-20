@@ -55,7 +55,7 @@ namespace AppointmentManagement.Business.Common.Helpers
 
             return PasswordRegex.IsMatch(password);
         }
-        public static bool TryGetUserId(this ICurrentUserService currentUser,out int userId)
+        public static bool TryGetUserId(this ICurrentUserService currentUser, out int userId)
         {
             userId = 0;
 

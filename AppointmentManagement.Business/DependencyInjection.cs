@@ -3,25 +3,25 @@ using AppointmentManagement.Business.Common.Jwt;
 using AppointmentManagement.Business.Interfaces.Auth;
 using AppointmentManagement.Business.Interfaces.Services;
 using AppointmentManagement.Business.Services;
+using AppointmentManagement.Business.Services.Appointments;
 using AppointmentManagement.Business.Services.Auth;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Configuration;
-using AppointmentManagement.Business.Services.People;
-using AppointmentManagement.Business.Services.Users;
-using AppointmentManagement.Business.Services.UserProfiles;
-using AppointmentManagement.Business.Services.Registration;
 using AppointmentManagement.Business.Services.Employees;
-using AppointmentManagement.Business.Services.Services;
-using AppointmentManagement.Business.Services.TimeSlots;
 using AppointmentManagement.Business.Services.EmployeeServices;
 using AppointmentManagement.Business.Services.Payments;
-using AppointmentManagement.Business.Services.Appointments;
+using AppointmentManagement.Business.Services.People;
+using AppointmentManagement.Business.Services.Registration;
 using AppointmentManagement.Business.Services.Reviews;
+using AppointmentManagement.Business.Services.Services;
+using AppointmentManagement.Business.Services.TimeSlots;
+using AppointmentManagement.Business.Services.UserProfiles;
+using AppointmentManagement.Business.Services.Users;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 namespace AppointmentManagement.Business
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddBusiness(this IServiceCollection services, IConfiguration  configuration)
+        public static IServiceCollection AddBusiness(this IServiceCollection services, IConfiguration configuration)
         {
             services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
 
@@ -30,7 +30,7 @@ namespace AppointmentManagement.Business
             // ==================
 
             services.AddScoped<IPasswordHasher, PasswordHasherService>();
-            services.AddScoped<IJwtTokenService,JwtTokenService>();
+            services.AddScoped<IJwtTokenService, JwtTokenService>();
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IPersonService, PersonService>();
             services.AddScoped<IEmailService, EmailService>();
@@ -39,7 +39,7 @@ namespace AppointmentManagement.Business
             services.AddSingleton<ILookupService, LookupService>();
             services.AddScoped<IUserProfileService, UserProfileService>();
             services.AddScoped<IUserRegistrationService, UserRegistrationService>();
-            services.AddScoped<IEmployeeService,EmployeeService>();
+            services.AddScoped<IEmployeeService, EmployeeService>();
             services.AddScoped<IServiceService, ServiceService>();
             services.AddScoped<ITimeSlotService, TimeSlotService>();
             services.AddScoped<IEmployeeServiceAssignmentService, EmployeeServiceAssignmentService>();

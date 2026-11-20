@@ -7,7 +7,7 @@ namespace AppointmentManagement.Business.Common.Validation
         private readonly List<ValidationError> _errors = [];
         public IReadOnlyList<ValidationError> Errors => _errors;
         public bool IsValid => _errors.Count == 0;
-        public void Add(string fieldName , string messageKey)
+        public void Add(string fieldName, string messageKey)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(fieldName);
             ArgumentException.ThrowIfNullOrWhiteSpace(messageKey);

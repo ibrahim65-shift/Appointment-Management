@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AppointmentManagement.DataAccess.Data.Configurations
 {
-    public class RefreshTokenConfiguration: IEntityTypeConfiguration<RefreshToken>
+    public class RefreshTokenConfiguration : IEntityTypeConfiguration<RefreshToken>
     {
         public void Configure(EntityTypeBuilder<RefreshToken> builder)
         {
@@ -26,7 +26,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
             builder.Property(x => x.ExpiresAt).HasColumnName("ExpiresAt").IsRequired();
             builder.Property(x => x.CreatedAt).HasColumnName("CreatedAt").HasDefaultValueSql("SYSUTCDATETIME()").IsRequired();
             builder.Property(x => x.RevokedAt).HasColumnName("RevokedAt");
-            
+
             // =========================
             // Indexes
             // =========================
@@ -44,7 +44,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_RefreshTokens_Users");
 
-         
+
         }
     }
 }

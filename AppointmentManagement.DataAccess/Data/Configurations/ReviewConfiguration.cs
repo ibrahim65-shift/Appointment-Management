@@ -8,7 +8,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Review> builder)
         {
-            builder.ToTable("Reviews" , table=>
+            builder.ToTable("Reviews", table =>
             {
                 table.HasCheckConstraint("CK_Reviews_Rating", "[Rating]>=(1) AND [Rating]<=(5)");
             });

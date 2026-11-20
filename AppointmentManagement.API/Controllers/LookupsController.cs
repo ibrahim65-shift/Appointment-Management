@@ -4,7 +4,6 @@ using AppointmentManagement.Business.Common.Localization.Lookups;
 using AppointmentManagement.Business.DTOs.Lookups;
 using AppointmentManagement.Business.Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 

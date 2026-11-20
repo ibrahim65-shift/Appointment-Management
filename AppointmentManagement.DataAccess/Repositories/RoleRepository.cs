@@ -8,7 +8,7 @@ namespace AppointmentManagement.DataAccess.Repositories
 {
     public class RoleRepository : GenericRepository<Role>, IRoleRepository
     {
-        public RoleRepository(AppointmentManagementDbContext context):base(context)
+        public RoleRepository(AppointmentManagementDbContext context) : base(context)
         {
         }
     }

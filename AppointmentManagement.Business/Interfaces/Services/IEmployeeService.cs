@@ -1,7 +1,6 @@
 ﻿using AppointmentManagement.Business.Common.Pagination;
 using AppointmentManagement.Business.Common.Results;
 using AppointmentManagement.Business.DTOs.Employees;
-using AppointmentManagement.Business.DTOs.People;
 
 namespace AppointmentManagement.Business.Interfaces.Services
 {

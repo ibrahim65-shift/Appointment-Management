@@ -14,7 +14,7 @@ namespace AppointmentManagement.Business.Services.Services
         {
             return ValidateCommon(dto.ServiceName, dto.EstimatedDurationMinutes, dto.Price, dto.Description);
         }
-        private ValidationResult ValidateCommon(string ServiceName,int EstimatedDurationMinutes,decimal Price,string? Description)
+        private ValidationResult ValidateCommon(string ServiceName, int EstimatedDurationMinutes, decimal Price, string? Description)
         {
             var list = new ValidationResult();
 

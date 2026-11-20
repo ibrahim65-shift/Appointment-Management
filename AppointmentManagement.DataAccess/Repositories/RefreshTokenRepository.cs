@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AppointmentManagement.DataAccess.Repositories
 {
-    public class RefreshTokenRepository: GenericRepository<RefreshToken> , IRefreshTokenRepository
+    public class RefreshTokenRepository : GenericRepository<RefreshToken>, IRefreshTokenRepository
     {
         private readonly DbSet<RefreshToken> _refreshTokens;
 
@@ -17,7 +17,7 @@ namespace AppointmentManagement.DataAccess.Repositories
 
         public async Task<bool> RevokeAsync(int refreshTokenId, DateTime revokedAt, CancellationToken cancellationToken = default)
         {
-            if(refreshTokenId <=0)
+            if (refreshTokenId <= 0)
                 throw new ArgumentOutOfRangeException(nameof(refreshTokenId));
 
             int rowsAffected = await _refreshTokens

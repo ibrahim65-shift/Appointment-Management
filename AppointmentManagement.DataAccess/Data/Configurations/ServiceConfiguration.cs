@@ -8,7 +8,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Service> builder)
         {
-            builder.ToTable("Services" , table =>
+            builder.ToTable("Services", table =>
             {
                 table.HasCheckConstraint("CK_Services_EstimatedDurationMinutes", "[EstimatedDurationMinutes]>(0)");
                 table.HasCheckConstraint("CK_Services_Price", "[Price]>(0)");

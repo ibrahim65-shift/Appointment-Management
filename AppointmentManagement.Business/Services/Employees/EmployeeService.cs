@@ -6,7 +6,6 @@ using AppointmentManagement.Business.DTOs.Employees;
 using AppointmentManagement.Business.Interfaces.Auth;
 using AppointmentManagement.Business.Interfaces.Services;
 using AppointmentManagement.Business.Interfaces.UnitOfWork;
-using AppointmentManagement.Business.Services.Users;
 using AppointmentManagement.Domain.Entities;
 using AppointmentManagement.Domain.Enums;
 using Microsoft.Extensions.Logging;
@@ -278,7 +277,7 @@ namespace AppointmentManagement.Business.Services.Employees
                 employeeEntity.EditedByUserId = currentUserId;
                 _unitOfWork.Employees.Update(employeeEntity);
 
-                var userEntity = await _unitOfWork.Users.GetByAsync(u => u.PersonId == employeeEntity.PersonId,false, cancellationToken);
+                var userEntity = await _unitOfWork.Users.GetByAsync(u => u.PersonId == employeeEntity.PersonId, false, cancellationToken);
                 if (userEntity is not null)
                 {
                     userEntity.IsActive = false;

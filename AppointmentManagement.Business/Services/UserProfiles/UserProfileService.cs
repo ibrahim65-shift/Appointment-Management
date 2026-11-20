@@ -120,7 +120,7 @@ namespace AppointmentManagement.Business.Services.UserProfiles
             PreferredLanguage = p.PreferredLanguage,
             TimeZone = p.TimeZone,
             CreatedDate = p.CreatedDate,
-            EditedDate = p.EditedDate    
+            EditedDate = p.EditedDate
         };
     }
 }

@@ -7,7 +7,7 @@ namespace AppointmentManagement.Business.Services
     public class SmsService : ISmsService
     {
         private readonly IConfiguration _configuration;
-        private readonly HttpClient _httpClient; 
+        private readonly HttpClient _httpClient;
         private readonly ILogger<SmsService> _logger;
 
         public SmsService(IConfiguration configuration, HttpClient httpClient, ILogger<SmsService> logger)

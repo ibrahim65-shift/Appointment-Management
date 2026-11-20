@@ -159,7 +159,7 @@ namespace AppointmentManagement.Business.Services.EmployeeServices
 
             var assignment = await _unitOfWork.EmployeeServices.GetByAsync(
                 es => es.EmployeeId == employeeId && es.ServiceId == serviceId,
-                asNoTracking: false, 
+                asNoTracking: false,
                 cancellationToken);
 
             if (assignment is null)

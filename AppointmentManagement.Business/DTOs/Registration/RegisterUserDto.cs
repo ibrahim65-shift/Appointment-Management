@@ -20,8 +20,8 @@ namespace AppointmentManagement.Business.DTOs.Registration
 
         // User Profile
 
-        public string? PreferredLanguage { get; init; } 
-        public string? TimeZone { get; init; } 
+        public string? PreferredLanguage { get; init; }
+        public string? TimeZone { get; init; }
 
     }
 }

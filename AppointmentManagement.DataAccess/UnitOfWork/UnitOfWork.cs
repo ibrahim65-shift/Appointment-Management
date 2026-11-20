@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 
 namespace AppointmentManagement.DataAccess.UnitOfWork
 {
-    public class UnitOfWork : IUnitOfWork,IDisposable,IAsyncDisposable
+    public class UnitOfWork : IUnitOfWork, IDisposable, IAsyncDisposable
     {
         private readonly AppointmentManagementDbContext _context;
         private IDbContextTransaction? _transaction;
@@ -14,7 +14,7 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
         public IUserRepository Users { get; }
         public IRefreshTokenRepository RefreshTokens { get; }
         public IAccountChangeRequestRepository AccountChangeRequests { get; }
-        public IPaymentStatusRepository PaymentStatuses{ get; }                                    
+        public IPaymentStatusRepository PaymentStatuses { get; }
         public IPaymentMethodRepository PaymentMethods { get; }
         public IRoleRepository Roles { get; }
         public IAppointmentStatusRepository AppointmentStatuses { get; }
@@ -24,7 +24,7 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
 
         public ITimeSlotRepository TimeSlots { get; }
 
-        public IEmployeeServiceRepository EmployeeServices{ get; }
+        public IEmployeeServiceRepository EmployeeServices { get; }
 
         public IPaymentRepository Payments { get; }
 

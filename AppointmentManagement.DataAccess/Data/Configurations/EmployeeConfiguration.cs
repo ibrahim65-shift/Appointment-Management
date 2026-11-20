@@ -9,7 +9,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Employee> builder)
         {
-            builder.ToTable("Employees" ,table => 
+            builder.ToTable("Employees", table =>
             {
                 table.HasCheckConstraint("CK_Employees_Salary", "[Salary] >= 0");
             });
@@ -26,7 +26,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
 
             builder.Property(x => x.EmployeeId).HasColumnName("EmployeeID");
             builder.Property(x => x.PersonId).HasColumnName("PersonID");
-            builder.Property(x => x.Salary).HasColumnName("Salary").HasColumnType("decimal(10,2)") ;
+            builder.Property(x => x.Salary).HasColumnName("Salary").HasColumnType("decimal(10,2)");
             builder.Property(x => x.HireDate).HasColumnName("HireDate");
             builder.Property(x => x.IsActive).HasColumnName("IsActive").HasDefaultValue(true);
             builder.Property(x => x.IsDeleted).HasColumnName("IsDeleted").HasDefaultValue(false);
@@ -53,13 +53,13 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
 
             builder.HasOne(x => x.CreatedByUser)
                 .WithMany(x => x.CreatedEmployees)
-                .HasForeignKey(x=>x.CreatedByUserId)
+                .HasForeignKey(x => x.CreatedByUserId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_Employees_CreatedByUser");
 
             builder.HasOne(x => x.EditedByUser)
                 .WithMany(x => x.EditedEmployees)
-                .HasForeignKey(x=>x.EditedByUserId)
+                .HasForeignKey(x => x.EditedByUserId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_Employees_EditedByUser");
 

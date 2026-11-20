@@ -17,7 +17,7 @@ namespace AppointmentManagement.Business.Services.Registration
 
             if (string.IsNullOrWhiteSpace(dto.FirstName))
                 list.Add(nameof(dto.FirstName), "FirstNameRequired");
-            else if(dto.FirstName.Length > 100)
+            else if (dto.FirstName.Length > 100)
                 list.Add(nameof(dto.FirstName), "FirstNameMaxLength");
 
             if (string.IsNullOrWhiteSpace(dto.SecondName))
@@ -25,7 +25,7 @@ namespace AppointmentManagement.Business.Services.Registration
             else if (dto.SecondName.Length > 100)
                 list.Add(nameof(dto.SecondName), "SecondNameMaxLength");
 
-            if(!string.IsNullOrWhiteSpace(dto.ThirdName) && dto.ThirdName.Length > 100)
+            if (!string.IsNullOrWhiteSpace(dto.ThirdName) && dto.ThirdName.Length > 100)
                 list.Add(nameof(dto.ThirdName), "ThirdNameMaxLength");
 
             if (string.IsNullOrWhiteSpace(dto.LastName))

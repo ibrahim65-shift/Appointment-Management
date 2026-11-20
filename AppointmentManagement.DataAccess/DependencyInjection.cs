@@ -13,7 +13,7 @@ namespace AppointmentManagement.DataAccess
         public static IServiceCollection AddDataAccess(this IServiceCollection services)
         {
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-            services.AddScoped<IUnitOfWork,AppointmentManagement.DataAccess.UnitOfWork.UnitOfWork>();
+            services.AddScoped<IUnitOfWork, AppointmentManagement.DataAccess.UnitOfWork.UnitOfWork>();
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
             services.AddScoped<IPersonRepository, PersonRepository>();

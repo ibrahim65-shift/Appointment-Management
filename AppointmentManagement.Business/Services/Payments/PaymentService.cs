@@ -280,8 +280,8 @@ namespace AppointmentManagement.Business.Services.Payments
                 enPaymentStatus.Failed => targetStatus is enPaymentStatus.Pending
                                                        or enPaymentStatus.Cancelled,
 
-                enPaymentStatus.Refunded => false, 
-                enPaymentStatus.Cancelled => false, 
+                enPaymentStatus.Refunded => false,
+                enPaymentStatus.Cancelled => false,
 
                 _ => false
             };

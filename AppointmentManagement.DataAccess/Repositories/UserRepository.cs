@@ -10,7 +10,7 @@ namespace AppointmentManagement.DataAccess.Repositories
     public class UserRepository : GenericRepository<User>, IUserRepository
     {
         private readonly DbSet<User> _Users;
-        public UserRepository(AppointmentManagementDbContext context):base(context)
+        public UserRepository(AppointmentManagementDbContext context) : base(context)
         {
             _Users = context.Set<User>();
         }

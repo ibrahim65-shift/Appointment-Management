@@ -3,7 +3,7 @@ using AppointmentManagement.Domain.Entities;
 
 namespace AppointmentManagement.Business.Interfaces.Repositories
 {
-    public interface IUserProfileRepository:IGenericRepository<UserProfile>
+    public interface IUserProfileRepository : IGenericRepository<UserProfile>
     {
     }
 }

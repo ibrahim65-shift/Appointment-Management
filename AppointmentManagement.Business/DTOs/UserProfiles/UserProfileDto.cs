@@ -16,6 +16,6 @@ namespace AppointmentManagement.Business.DTOs.UserProfiles
         public string? PreferredLanguage { get; init; }
         public string? TimeZone { get; init; }
         public DateTime? CreatedDate { get; init; }
-        public DateTime? EditedDate { get; init; } 
+        public DateTime? EditedDate { get; init; }
     }
 }

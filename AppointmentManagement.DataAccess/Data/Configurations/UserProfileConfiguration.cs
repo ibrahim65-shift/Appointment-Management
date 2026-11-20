@@ -8,7 +8,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<UserProfile> builder)
         {
-            builder.ToTable("UserProfiles" , table=>
+            builder.ToTable("UserProfiles", table =>
             {
                 table.HasCheckConstraint("CK_UserProfiles_Gender", "[Gender] IS NULL OR ([Gender]=(2) OR [Gender]=(1))");
             });
@@ -17,7 +17,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
             // Primary Key
             //==================
 
-            builder.HasKey(x => x.UserId );
+            builder.HasKey(x => x.UserId);
 
             //==================
             // Properties

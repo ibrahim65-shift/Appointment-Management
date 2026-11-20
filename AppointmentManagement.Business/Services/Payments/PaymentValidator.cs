@@ -34,7 +34,7 @@ namespace AppointmentManagement.Business.Services.Payments
         {
             var result = new ValidationResult();
 
-            if (dto.PaymentStatusID <= 0 || !Enum.IsDefined(typeof(enPaymentStatus),dto.PaymentStatusID))
+            if (dto.PaymentStatusID <= 0 || !Enum.IsDefined(typeof(enPaymentStatus), dto.PaymentStatusID))
                 result.Add(nameof(dto.PaymentStatusID), "InvalidPaymentStatusId");
 
             return result;

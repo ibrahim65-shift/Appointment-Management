@@ -5,10 +5,8 @@ using AppointmentManagement.Business.Common.Pagination;
 using AppointmentManagement.Business.DTOs.Appointments;
 using AppointmentManagement.Business.Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
-using Microsoft.Extensions.Logging;
 using System.ComponentModel.DataAnnotations;
 
 namespace AppointmentManagement.API.Controllers
@@ -70,7 +68,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> GetById(int id,CancellationToken cancellationToken = default)
+        public async Task<IActionResult> GetById(int id, CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("API Request: Get appointment by ID: {AppointmentId}", id);
 
@@ -99,7 +97,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> GetDetailsById(int id,CancellationToken cancellationToken = default)
+        public async Task<IActionResult> GetDetailsById(int id, CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("API Request: Get appointment details by ID: {AppointmentId}", id);
 
@@ -124,7 +122,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> GetPage([FromQuery, Range(1, int.MaxValue)] int pageNumber = 1,
-            [FromQuery, Range(1, 100)] int pageSize = 20,CancellationToken cancellationToken = default)
+            [FromQuery, Range(1, 100)] int pageSize = 20, CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("API Request: Get paged appointments. PageNumber: {PageNumber}, PageSize: {PageSize}",
                 pageNumber, pageSize);
@@ -154,7 +152,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> GetPageDetails([FromQuery, Range(1, int.MaxValue)] int pageNumber = 1,
-            [FromQuery, Range(1, 100)] int pageSize = 20,CancellationToken cancellationToken = default)
+            [FromQuery, Range(1, 100)] int pageSize = 20, CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("API Request: Get paged appointment details. PageNumber: {PageNumber}, PageSize: {PageSize}",
                 pageNumber, pageSize);
@@ -191,7 +189,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> Create([FromBody] CreateAppointmentDto dto,CancellationToken cancellationToken = default)
+        public async Task<IActionResult> Create([FromBody] CreateAppointmentDto dto, CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("API Request: Create a new appointment for Employee ID: {EmployeeId}, Service ID: {ServiceId}",
                 dto?.EmployeeID, dto?.ServiceID);
@@ -225,7 +223,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> Update(int appointmentId,[FromBody] UpdateAppointmentDto dto,
+        public async Task<IActionResult> Update(int appointmentId, [FromBody] UpdateAppointmentDto dto,
             CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("API Request: Update appointment with ID: {AppointmentId}", appointmentId);
@@ -259,7 +257,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> UpdateStatus(int appointmentId,[FromBody] UpdateAppointmentStatusDto dto,
+        public async Task<IActionResult> UpdateStatus(int appointmentId, [FromBody] UpdateAppointmentStatusDto dto,
             CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("API Request: Update appointment status for ID: {AppointmentId} to StatusID: {StatusId}",
@@ -293,7 +291,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> Delete(int appointmentId,CancellationToken cancellationToken = default)
+        public async Task<IActionResult> Delete(int appointmentId, CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("API Request: Soft-delete appointment with ID: {AppointmentId}", appointmentId);
 

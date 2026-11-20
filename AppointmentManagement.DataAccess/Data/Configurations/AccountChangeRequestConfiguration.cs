@@ -8,7 +8,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<AccountChangeRequest> builder)
         {
-            builder.ToTable("AccountChangeRequests", table=>
+            builder.ToTable("AccountChangeRequests", table =>
             {
                 table.HasCheckConstraint("CK_AccountChangeRequests_ChangeType", "[ChangeType] IN(1,2,3)");
                 table.HasCheckConstraint("CK_AccountChangeRequests_AttemptCount", "[AttemptCount] >= 0");
@@ -19,7 +19,7 @@ namespace AppointmentManagement.DataAccess.Data.Configurations
             // Primary Key
             // =========================
 
-            builder.HasKey(x=>x.AccountChangeRequestId);
+            builder.HasKey(x => x.AccountChangeRequestId);
 
             // =========================
             // Properties
