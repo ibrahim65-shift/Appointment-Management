@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Serilog;
+using System.Reflection;
 using System.Text;
 using System.Threading.RateLimiting;
 
@@ -169,6 +170,12 @@ try
 
         // 3. Language Filter
         options.OperationFilter<AcceptLanguageHeaderFilter>();
+
+        var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+        var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+
+        if (File.Exists(xmlPath))
+            options.IncludeXmlComments(xmlPath);
     });
 
     var app = builder.Build();
