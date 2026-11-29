@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 
 namespace AppointmentManagement.DataAccess.UnitOfWork
 {
-    public class UnitOfWork : IUnitOfWork, IDisposable, IAsyncDisposable
+    public class UnitOfWork : IUnitOfWork
     {
         private readonly AppointmentManagementDbContext _context;
         private IDbContextTransaction? _transaction;
@@ -116,26 +116,6 @@ namespace AppointmentManagement.DataAccess.UnitOfWork
         public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             return await _context.SaveChangesAsync(cancellationToken);
-        }
-        public async ValueTask DisposeAsync()
-        {
-            if (_transaction is null)
-                return;
-
-            try
-            {
-                await _transaction.RollbackAsync(CancellationToken.None);
-            }
-            finally
-            {
-                await _transaction.DisposeAsync();
-                _transaction = null;
-            }
-        }
-
-        public void Dispose()
-        {
-            _context.Dispose();
         }
     }
 }
