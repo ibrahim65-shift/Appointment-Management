@@ -7,6 +7,7 @@ using AppointmentManagement.Business.Interfaces.Services;
 using AppointmentManagement.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Localization;
 using System.ComponentModel.DataAnnotations;
 
@@ -303,14 +304,17 @@ namespace AppointmentManagement.API.Controllers
         /// <response code="401">Missing/invalid authentication token or incorrect current password.</response>
         /// <response code="415">Unsupported request content type. Only application/json is accepted.</response>
         /// <response code="422">New password violates password policy or business rule.</response>
+        /// <response code="429">Too many login attempts; rate limit exceeded.</response>
         /// <response code="500">Unexpected server or service failure.</response>
         [HttpPost("change-password")]
+        [EnableRateLimiting("AuthPolicy")]
         [Consumes("application/json")]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> ChangePasswordAsync([FromBody] ChangePasswordDto dto, CancellationToken cancellationToken = default)
         {
@@ -336,13 +340,16 @@ namespace AppointmentManagement.API.Controllers
         /// <response code="400">Invalid or missing recovery identifier or recovery type.</response>
         /// <response code="404">No matching account was found.</response>
         /// <response code="422">Recovery request violates a business rule.</response>
+        /// <response code="429">Too many login attempts; rate limit exceeded.</response>
         /// <response code="500">Unexpected server or service failure.</response>
         [HttpPost("forget-password")]
+        [EnableRateLimiting("AuthPolicy")]
         [AllowAnonymous]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> ForgetPasswordAsync([FromQuery] string identifier, [FromQuery] enRecoveryType recoveryType, CancellationToken cancellationToken = default)
         {
@@ -365,8 +372,10 @@ namespace AppointmentManagement.API.Controllers
         /// <response code="409">Reset code is invalid, expired, or conflicts with current state.</response>
         /// <response code="415">Unsupported request content type. Only application/json is accepted.</response>
         /// <response code="422">New password or reset request violates a business rule.</response>
+        /// <response code="429">Too many login attempts; rate limit exceeded.</response>
         /// <response code="500">Unexpected server or service failure.</response>
         [HttpPost("reset-password")]
+        [EnableRateLimiting("AuthPolicy")]
         [AllowAnonymous]
         [Consumes("application/json")]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
@@ -375,6 +384,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> ResetPasswordAsync([FromBody] ResetPasswordDto dto, CancellationToken cancellationToken = default)
         {

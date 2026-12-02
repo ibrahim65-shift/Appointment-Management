@@ -26,11 +26,9 @@ namespace AppointmentManagement.API.Extensions
                 return controller.Ok(result.Data);
             }
 
-            // اللمسة العبقريّة: دمج Localizer الخدمة مع SharedResources داخلياً بوسطة الكلاس الوسيط
             var factory = controller.HttpContext.RequestServices.GetRequiredService<IStringLocalizerFactory>();
             var sharedLocalizer = factory.Create(typeof(SharedResources));
 
-            // الآن أصبح لدينا Localizer موحد ذكي يبحث في الاثنين معاً!
             IStringLocalizer unifiedLocalizer = new FallbackStringLocalizer(serviceLocalizer, sharedLocalizer);
 
             if (result.Errors is null || result.Errors.Count == 0)

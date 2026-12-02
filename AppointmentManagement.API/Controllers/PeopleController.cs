@@ -6,6 +6,7 @@ using AppointmentManagement.Business.DTOs.People;
 using AppointmentManagement.Business.Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Localization;
 using System.ComponentModel.DataAnnotations;
 
@@ -321,9 +322,11 @@ namespace AppointmentManagement.API.Controllers
         /// <response code="409">Email address is already in use or conflicts with current state.</response>
         /// <response code="415">Unsupported request content type. Only application/json is accepted.</response>
         /// <response code="422">Request violates a business rule.</response>
+        /// <response code="429">Too many login attempts; rate limit exceeded.</response>
         /// <response code="500">Unexpected server or service failure.</response>
         [HttpPost("{personId}/request-email-change")]
         [Authorize]
+        [EnableRateLimiting("AuthPolicy")]
         [Consumes("application/json")]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
@@ -333,6 +336,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> RequestEmailChangeAsync(int personId, [FromBody] UpdateEmailDto dto, CancellationToken cancellationToken = default)
         {
@@ -358,9 +362,11 @@ namespace AppointmentManagement.API.Controllers
         /// <response code="409">Verification code is invalid, expired, or conflicts with current state.</response>
         /// <response code="415">Unsupported request content type. Only application/json is accepted.</response>
         /// <response code="422">Confirmation violates a business rule.</response>
+        /// <response code="429">Too many login attempts; rate limit exceeded.</response>
         /// <response code="500">Unexpected server or service failure.</response>
         [HttpPut("{personId}/confirm-email-change")]
         [Authorize]
+        [EnableRateLimiting("AuthPolicy")]
         [Consumes("application/json")]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
@@ -370,6 +376,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> VerifyAndConfirmEmailChangeAsync(int personId, [FromBody] VerifyOtpDto dto,
             CancellationToken cancellationToken = default)
@@ -400,9 +407,11 @@ namespace AppointmentManagement.API.Controllers
         /// <response code="409">Mobile phone is already in use or conflicts with current state.</response>
         /// <response code="415">Unsupported request content type. Only application/json is accepted.</response>
         /// <response code="422">Request violates a business rule.</response>
+        /// <response code="429">Too many login attempts; rate limit exceeded.</response>
         /// <response code="500">Unexpected server or service failure.</response>
         [HttpPost("{personId}/request-mobile-change")]
         [Authorize]
+        [EnableRateLimiting("AuthPolicy")]
         [Consumes("application/json")]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
@@ -412,6 +421,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> RequestMobilePhoneChangeAsync(int personId, [FromBody] UpdateMobilePhoneDto dto, CancellationToken cancellationToken = default)
         {
@@ -437,9 +447,11 @@ namespace AppointmentManagement.API.Controllers
         /// <response code="409">Verification code is invalid, expired, or conflicts with current state.</response>
         /// <response code="415">Unsupported request content type. Only application/json is accepted.</response>
         /// <response code="422">Confirmation violates a business rule.</response>
+        /// <response code="429">Too many login attempts; rate limit exceeded.</response>
         /// <response code="500">Unexpected server or service failure.</response>
         [HttpPut("{personId}/confirm-mobile-change")]
         [Authorize]
+        [EnableRateLimiting("AuthPolicy")]
         [Consumes("application/json")]
         [ProducesResponseType(typeof(bool), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
@@ -449,6 +461,7 @@ namespace AppointmentManagement.API.Controllers
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(StatusCodes.Status415UnsupportedMediaType)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> VerifyAndConfirmMobilePhoneChangeAsync(int personId, [FromBody] VerifyOtpDto dto, CancellationToken cancellationToken = default)
         {

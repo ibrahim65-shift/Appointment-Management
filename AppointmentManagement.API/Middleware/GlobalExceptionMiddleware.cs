@@ -23,9 +23,8 @@ namespace AppointmentManagement.API.Middleware
             }
             catch (Exception ex)
             {
-                // تسجيل الخطأ الفادح مع مسار الطلب والهوية إن وجدت
-                _logger.LogError(ex, "Unhandled exception occurred while processing request: {Path}", context.Request.Path);
 
+                _logger.LogError(ex, "Unhandled exception occurred while processing request: {Path}", context.Request.Path);
                 await HandleExceptionAsync(context, ex);
             }
         }
@@ -35,7 +34,6 @@ namespace AppointmentManagement.API.Middleware
             context.Response.ContentType = "application/json";
             context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
 
-            // استخدام ServiceResult الموحد الخاص بك لإرجاع استجابة نظيفة للعميل
             var response = ServiceResult<object>.Failure("InternalServerError");
 
             var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };

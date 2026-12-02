@@ -17,15 +17,11 @@ namespace AppointmentManagement.API.Common.Localization
         {
             get
             {
-                // ابحث أولاً في ملف الخدمة الأساسي (مثل AuthMessages)
                 var result = _primaryLocalizer[name];
-
-                // إذا لم يتم العثور على المفتاح، ابحث تلقائياً في ملف الـ SharedResources
                 if (result.ResourceNotFound)
                 {
                     return _fallbackLocalizer[name];
                 }
-
                 return result;
             }
         }

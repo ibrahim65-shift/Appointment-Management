@@ -277,12 +277,11 @@ namespace AppointmentManagement.Business.Services.Users
             if (!Enum.IsDefined(typeof(enRecoveryType), recoveryType))
                 return ServiceResult<bool>.ValidationError("RecoveryTypeInvalid");
 
-            // 👈 رحلة واحدة لقاعدة البيانات تجلب كل ما نحتاجه (UserId + Person Data)
             var user = await GetUserByRecoveryTypeAsync(identifier, recoveryType, cancellationToken);
             if (user is null)
             {
                 _logger.LogWarning("Password recovery attempted for non-existent identifier: {Identifier} with type {RecoveryType}", identifier, recoveryType);
-                return ServiceResult<bool>.Ok(true); // Anti-Enumeration
+                return ServiceResult<bool>.Ok(true);
             }
 
             var (otpHash, rawOtp) = Util.GenerateOtpHashBytes();
@@ -300,7 +299,6 @@ namespace AppointmentManagement.Business.Services.Users
             await _unitOfWork.AccountChangeRequests.AddAsync(changeRequest, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            // 👈 إرسال الـ OTP ببيانات جاهزة ومضمونة بدون استعلامات إضافية
             if (recoveryType == enRecoveryType.MobilePhone)
             {
                 bool isSent = await _smsService.SendSmsAsync(identifier, $"Your OTP is: {rawOtp}", cancellationToken);
@@ -352,7 +350,6 @@ namespace AppointmentManagement.Business.Services.Users
                 return ServiceResult<bool>.ValidationError("InvalidVerificationCode");
             }
 
-            // 👈 المستخدم موجود ومحمل بالكامل في الذاكرة، نقوم بتعديله مباشرة وحفظه
             user.PasswordHash = _passwordHasher.HashPassword(dto.NewPassword);
             user.EditedDate = DateTime.UtcNow;
             user.EditedByUserId = user.UserId;

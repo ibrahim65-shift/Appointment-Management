@@ -30,6 +30,7 @@ namespace AppointmentManagement.Business.Common.Helpers
             try
             {
                 var mailAddress = new MailAddress(email);
+
                 return mailAddress.Address == email;
             }
             catch
@@ -42,7 +43,6 @@ namespace AppointmentManagement.Business.Common.Helpers
             if (string.IsNullOrWhiteSpace(mobilePhone))
                 return false;
 
-            // إزالة المسافات والأقواس والشرطات للتحقق من الأرقام الصافية فقط
             string sanitized = Regex.Replace(mobilePhone, @"[\s\-\(\)]", "");
 
             return PhoneRegex.IsMatch(sanitized);

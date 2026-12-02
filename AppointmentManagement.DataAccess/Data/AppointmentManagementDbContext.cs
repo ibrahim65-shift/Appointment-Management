@@ -27,8 +27,8 @@ public class AppointmentManagementDbContext : DbContext
     public DbSet<AccountChangeRequest> AccountChangeRequests => Set<AccountChangeRequest>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppointmentManagementDbContext).Assembly);
-
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppointmentManagementDbContext).Assembly);
     }
 }

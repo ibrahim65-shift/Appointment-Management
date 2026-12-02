@@ -22,5 +22,14 @@ namespace AppointmentManagement.DataAccess.Repositories
                 .Include(u => u.Role)
                 .FirstOrDefaultAsync(predicate, cancellationToken);
         }
+
+        public async Task<bool> UpdatePasswordHashAsync(int userId, string newPasswordHash, CancellationToken cancellationToken = default)
+        {
+            var rowAffected = await _Users
+                .Where(u => u.UserId == userId)
+                .ExecuteUpdateAsync(u => u.SetProperty(u => u.PasswordHash, newPasswordHash), cancellationToken);
+
+            return rowAffected > 0;
+        }
     }
 }
