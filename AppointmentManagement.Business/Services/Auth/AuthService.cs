@@ -79,6 +79,28 @@ namespace AppointmentManagement.Business.Services.Auth
                 return ServiceResult<AuthResponseDto>.Unauthorized("InvalidCredentials");
             }
 
+            if (passwordStatus == PasswordVerificationStatus.SuccessRehashNeeded)
+            {
+                try
+                {
+                    var newHash = _passwordHasher.HashPassword(loginRequestDto.Password);
+                    var updated = await _unitOfWork.Users.UpdatePasswordHashAsync(user.UserId, newHash, cancellation);
+
+                    if (updated)
+                    {
+                        _logger.LogInformation("Password hash upgraded for UserId: {UserId}", user.UserId);
+                    }
+                    else
+                    {
+                        _logger.LogWarning("Password hash upgrade skipped: user not found. UserId: {UserId}", user.UserId);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Failed to upgrade password hash for UserId: {UserId}", user.UserId);
+                }
+            }
+
             var now = DateTime.UtcNow;
 
             var accessToken = _jwtTokenService.GenerateAccessToken(user.UserId, user.UserName, user.RoleName);
